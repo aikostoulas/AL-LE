@@ -12,6 +12,8 @@ every-language-is-someones-world/
   index.html                      self-study activities for that post
 reflecting-in-action/
   index.html                      guided reflective cycle for the practicum
+complexity-for-teachers/
+  index.html                      self-study course on CDST in language education
 ```
 
 Each resource lives in its own folder with an `index.html` inside it, so it is served at a clean address such as `/AL-LE/what-is-applied-linguistics/` and can carry its own images or local copies of libraries without colliding with anything else. To add a resource, create a folder, put its `index.html` inside, and add an `<article>` block to the root `index.html`.
@@ -70,6 +72,20 @@ The stages are drawn as a clickable wheel that shows which stages are complete. 
 Each student writes six numbered reflections over the practicum. The top of the page holds their name, semester and the reflection number. A review screen gathers the reflection, and the student exports it as a PDF headed with their name, semester, reflection number and date, or copies it as text.
 
 The PDF is generated in the browser with [jsPDF](https://github.com/parallax/jsPDF), which is bundled into the page along with a subset of the DejaVu Sans font (Latin, Greek and Cyrillic). The page makes no external requests, so PDF export also works offline.
+
+### Complexity for Teachers
+
+A self-study course in five modules based on the post [Complex Dynamic Systems Theory in Language Education](https://achilleaskostoulas.com/2024/09/22/complex-dynamic-systems-theory-in-language-education/), which summarises Kostoulas, A., & Stelma, J. (2026). Complex dynamic systems theory and language education. In H. Nesi & P. Milin (Eds.), *International encyclopedia of language and linguistics* (3rd edn., Vol. 8, pp. 596–599). Elsevier.
+
+1. **What CDST is**: the names, a working definition, and four familiar classroom patterns.
+2. **A short history**: three phases, from initial explorations to theoretical maturation.
+3. **Three ways to describe a system**: structural, relational, intentional.
+4. **Three uses of the theory**: object theory, metatheory, methodology.
+5. **Implications for teaching**: the research–practice gap and a shared discourse space.
+
+Each module combines reading, *Try this* reflection prompts about one class the reader keeps in mind throughout, and *Check yourself* questions where every option carries an explanation. Module 3 adds a sorting activity. A glossary, a sources page and a *Your notes* page complete the course; the notes page gathers the reader's answers for export as a Word document (generated with [docx](https://docx.js.org/) from jsDelivr) or copying as text.
+
+Answers and progress are kept in the browser's local storage, on the reader's own device.
 
 ## Privacy
 

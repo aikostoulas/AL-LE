@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Complexity for Teachers</title>
+<meta name="description" content="A self-study course in five modules on Complex Dynamic Systems Theory (CDST) in language teaching and learning, by Achilleas Kostoulas.">
+<style>[hidden]:not([hidden=until-found i]){display:none!important}body{margin:0;padding:0}img{max-width:100%}</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --paper:      #F2F5F7;
+    --surface:    #FFFFFF;
+    --surface-2:  #E8EDF1;
+    --ink:        #16202B;
+    --ink-soft:   #4E5F6E;
+    --ink-faint:  #7B8A97;
+    --rule:       #D5DDE4;
+    --rule-soft:  #E4EAEF;
+    --accent:     #A8342A;
+    --accent-bg:  #FAEDEB;
+    --teal:       #2C6B67;
+    --teal-bg:    #E7F0EF;
+    --amber:      #856211;
+    --amber-bg:   #F7F0DE;
+    --ok:         #2C6B67;
+    --no:         #A8342A;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0F151B;
+      --surface:    #171F27;
+      --surface-2:  #1F2A34;
+      --ink:        #E5EBF0;
+      --ink-soft:   #A3B1BD;
+      --ink-faint:  #7E8C99;
+      --rule:       #2A3742;
+      --rule-soft:  #222E38;
+      --accent:     #E5867A;
+      --accent-bg:  #2A1D1B;
+      --teal:       #6FB5AE;
+      --teal-bg:    #152625;
+      --amber:      #D4B267;
+      --amber-bg:   #26200F;
+      --ok:         #6FB5AE;
+      --no:         #E5867A;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0F151B;
+    --surface:    #171F27;
+    --surface-2:  #1F2A34;
+    --ink:        #E5EBF0;
+    --ink-soft:   #A3B1BD;
+    --ink-faint:  #7E8C99;
+    --rule:       #2A3742;
+    --rule-soft:  #222E38;
+    --accent:     #E5867A;
+    --accent-bg:  #2A1D1B;
+    --teal:       #6FB5AE;
+    --teal-bg:    #152625;
+    --amber:      #D4B267;
+    --amber-bg:   #26200F;
+    --ok:         #6FB5AE;
+    --no:         #E5867A;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding-inline: 16px;
+    padding-block: 12px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    margin: 0;
+  }
+  .brand span { color: var(--ink-faint); font-weight: 400; }
+  .progress-wrap {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+  .progress-track {
+    width: 108px; height: 5px;
+    background: var(--surface-2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: var(--teal);
+    transition: width .35s ease;
+  }
+
+  /* ---------- layout ---------- */
+  .shell {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding-inline: 16px;
+    padding-block: 34px 72px;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 52px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  }
+
+  /* ---------- rail ---------- */
+  .rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 74px); }
+  .rail-title {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 12px;
+  }
+  .rail ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+  .rail button {
+    display: grid;
+    grid-template-columns: 26px 1fr 16px;
+    align-items: baseline;
+    gap: 6px;
+    width: 100%;
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--ink-soft);
+    background: none;
+    border: 0;
+    border-left: 2px solid transparent;
+    padding: 8px 8px 8px 10px;
+    cursor: pointer;
+  }
+  .rail button:hover { color: var(--ink); background: var(--surface); }
+  .rail button .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+  .rail button .tick { font-family: var(--sans); font-size: 13px; color: var(--teal); opacity: 0; }
+  .rail button.done .tick { opacity: 1; }
+  .rail button[aria-current="true"] {
+    color: var(--ink);
+    background: var(--surface);
+    border-left-color: var(--accent);
+    font-weight: 500;
+  }
+  .rail button[aria-current="true"] .num { color: var(--accent); }
+  .rail-sep { height: 1px; background: var(--rule); margin: 10px 0; }
+
+  @media (max-width: 900px) {
+    .rail { position: static; }
+    .rail ul {
+      flex-direction: row;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .rail li { flex: 0 0 auto; }
+    .rail button {
+      grid-template-columns: auto auto;
+      border-left: 0;
+      border-bottom: 2px solid transparent;
+      background: var(--surface);
+      border-radius: 2px;
+      padding: 7px 11px;
+      white-space: nowrap;
+    }
+    .rail button .label { font-size: 13px; }
+    .rail button[aria-current="true"] { border-left: 0; border-bottom-color: var(--accent); }
+    .rail-sep { display: none; }
+  }
+
+  /* ---------- module body ---------- */
+  main { min-width: 0; }
+  .module { max-width: 66ch; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.4rem);
+    line-height: 1.16;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+    margin: 0 0 14px;
+  }
+  .standfirst {
+    font-size: 1.14rem;
+    color: var(--ink-soft);
+    margin: 0 0 30px;
+    text-wrap: pretty;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.32rem;
+    line-height: 1.28;
+    letter-spacing: -0.008em;
+    text-wrap: balance;
+    margin: 40px 0 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  h3 {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.005em;
+    margin: 26px 0 8px;
+  }
+  p { margin: 0 0 16px; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  ul.prose, ol.prose { margin: 0 0 18px; padding-left: 22px; }
+  ul.prose li, ol.prose li { margin-bottom: 8px; }
+  ol.prose { counter-reset: none; }
+  em.term { font-style: normal; font-weight: 600; }
+  .quiet { color: var(--ink-soft); }
+
+  /* pull quote */
+  blockquote {
+    margin: 26px 0;
+    padding: 2px 0 2px 20px;
+    border-left: 3px solid var(--accent);
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+  blockquote p { margin-bottom: 10px; }
+  blockquote cite {
+    display: block;
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+  }
+  .maxim {
+    margin: 26px 0;
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding-block: 18px;
+    font-size: 1.18rem;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  /* table */
+  .table-scroll { overflow-x: auto; margin: 22px 0 24px; border: 1px solid var(--rule); background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-family: var(--sans); font-size: 14px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+  thead th {
+    font-size: 10.5px;
+    font-family: var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+    border-bottom: 1px solid var(--rule);
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.aspect { font-weight: 600; color: var(--teal); white-space: nowrap; }
+
+  /* phases strip — a real sequence, so it is numbered */
+  .phases { display: grid; gap: 1px; margin: 22px 0 26px; background: var(--rule); border: 1px solid var(--rule); }
+  @media (min-width: 620px) { .phases { grid-template-columns: repeat(3, 1fr); } }
+  .phase { background: var(--surface); padding: 14px 16px; }
+  .phase .p-num { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.06em; }
+  .phase .p-years { font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); display: block; margin-top: 2px; }
+  .phase .p-name { font-family: var(--sans); font-size: 14.5px; font-weight: 600; margin-top: 7px; display: block; }
+  .phase .p-note { font-size: 14px; color: var(--ink-soft); margin-top: 5px; line-height: 1.45; }
+
+  /* boxes */
+  .box { margin: 28px 0; background: var(--surface); border: 1px solid var(--rule); border-left-width: 3px; padding: 18px 20px; }
+  .box > :last-child { margin-bottom: 0; }
+  .box-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
+  .box.try { border-left-color: var(--amber); }
+  .box.try .box-label { color: var(--amber); }
+  .box.check { border-left-color: var(--teal); }
+  .box.check .box-label { color: var(--teal); }
+  .box.note { border-left-color: var(--ink-faint); background: var(--surface-2); }
+  .box.note .box-label { color: var(--ink-faint); }
+  .box p, .box li { font-size: 16px; }
+
+  /* reflection */
+  .reflect-q { font-family: var(--sans); font-size: 14.5px; font-weight: 500; margin: 0 0 8px; line-height: 1.45; }
+  textarea {
+    width: 100%;
+    min-height: 92px;
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 10px 12px;
+    resize: vertical;
+  }
+  textarea:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  input.name-input {
+    width: 100%;
+    max-width: 380px;
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 9px 12px;
+  }
+  .export-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
+  .byline { font-family: var(--sans); font-size: 14px; color: var(--ink-soft); margin: 0 0 18px; }
+  .byline strong { color: var(--ink); }
+  .saved-note { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); margin: 6px 0 0; min-height: 14px; letter-spacing: 0.04em; }
+
+  /* questions */
+  .q { margin: 0 0 26px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-stem { font-family: var(--sans); font-size: 15px; font-weight: 500; line-height: 1.45; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 6px; }
+  .opt {
+    display: flex;
+    gap: 10px;
+    text-align: left;
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 10px 13px;
+    cursor: pointer;
+  }
+  .opt:hover:not([disabled]) { border-color: var(--ink-faint); }
+  .opt .mark { font-family: var(--mono); font-size: 12px; color: var(--ink-faint); flex: 0 0 auto; padding-top: 1px; }
+  .opt[data-state="right"] { border-color: var(--ok); background: var(--teal-bg); }
+  .opt[data-state="right"] .mark { color: var(--ok); }
+  .opt[data-state="wrong"] { border-color: var(--no); background: var(--accent-bg); }
+  .opt[data-state="wrong"] .mark { color: var(--no); }
+  .opt[disabled] { cursor: default; opacity: 0.72; }
+  .opt[data-state] { opacity: 1; }
+  .fb {
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 10px 0 0;
+    padding-left: 13px;
+    border-left: 2px solid var(--rule);
+    color: var(--ink-soft);
+  }
+  .fb.right { border-left-color: var(--ok); }
+  .fb.wrong { border-left-color: var(--no); }
+  .fb strong { color: var(--ink); }
+  .retry {
+    font-family: var(--sans); font-size: 12.5px;
+    background: none; border: 0; color: var(--accent);
+    cursor: pointer; padding: 6px 0 0; text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* sorting activity */
+  .sort { display: flex; flex-direction: column; gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 0 0 8px; }
+  .sort-row { background: var(--surface); padding: 12px 14px; }
+  .sort-item { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; margin: 0 0 9px; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 5px 9px;
+    cursor: pointer;
+  }
+  .chip:hover:not([disabled]) { border-color: var(--ink-faint); color: var(--ink); }
+  .chip[data-state="right"] { border-color: var(--ok); color: var(--ok); background: var(--teal-bg); }
+  .chip[data-state="wrong"] { border-color: var(--no); color: var(--no); background: var(--accent-bg); }
+  .chip[disabled] { cursor: default; }
+  .sort-fb { font-family: var(--sans); font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); margin: 9px 0 0; }
+  .sort-score { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em; color: var(--ink-faint); }
+
+  /* faq */
+  details {
+    border-bottom: 1px solid var(--rule-soft);
+    padding: 2px 0;
+  }
+  details:first-of-type { border-top: 1px solid var(--rule); }
+  summary {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 13px 0;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: "+";
+    font-family: var(--mono);
+    color: var(--accent);
+    flex: 0 0 auto;
+  }
+  details[open] summary::before { content: "\2212"; }
+  details .answer { padding: 0 0 14px 22px; color: var(--ink-soft); }
+  details .answer > :last-child { margin-bottom: 0; }
+
+  /* glossary */
+  dl.gloss { margin: 18px 0 0; display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  dl.gloss > div { background: var(--surface); padding: 13px 16px; }
+  dl.gloss dt { font-family: var(--sans); font-weight: 600; font-size: 14.5px; margin: 0 0 4px; }
+  dl.gloss dd { margin: 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.5; }
+  dl.gloss dd .where { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em; color: var(--ink-faint); }
+
+  /* refs */
+  ol.refs { list-style: none; margin: 18px 0 0; padding: 0; }
+  ol.refs li {
+    font-size: 15.5px;
+    line-height: 1.5;
+    padding-left: 24px;
+    text-indent: -24px;
+    margin-bottom: 14px;
+    color: var(--ink-soft);
+  }
+  ol.refs li .aut { color: var(--ink); }
+
+  /* completion + nav */
+  .complete-row {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    margin: 34px 0 0; padding-top: 20px; border-top: 1px solid var(--rule);
+  }
+  .btn {
+    font-family: var(--sans); font-size: 14px; font-weight: 500;
+    background: var(--ink); color: var(--paper);
+    border: 1px solid var(--ink); border-radius: 2px;
+    padding: 9px 16px; cursor: pointer;
+  }
+  .btn:hover { opacity: .88; }
+  .btn.ghost { background: none; color: var(--ink); border-color: var(--rule); }
+  .btn.ghost:hover { border-color: var(--ink-faint); opacity: 1; }
+  .btn.done-state { background: var(--teal-bg); color: var(--teal); border-color: var(--teal); }
+  .nav-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; }
+  .nav-row .spacer { flex: 1; }
+
+  .notes-out {
+    width: 100%; min-height: 260px;
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.6;
+    color: var(--ink); background: var(--surface);
+    border: 1px solid var(--rule); border-radius: 2px; padding: 14px;
+    resize: vertical;
+  }
+  .foot {
+    max-width: 66ch;
+    margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-family: var(--sans); font-size: 12.5px; line-height: 1.6; color: var(--ink-faint);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <p class="brand">Complexity for Teachers <span>&nbsp;·&nbsp; a self-study course</span></p>
+    <div class="progress-wrap">
+      <span id="progress-label">0 of 5 modules</span>
+      <span class="progress-track"><span class="progress-fill" id="progress-fill"></span></span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<div class="layout">
+
+  <nav class="rail" aria-label="Course contents">
+    <p class="rail-title">Contents</p>
+    <ul id="rail"></ul>
+  </nav>
+
+  <main id="main">
+
+    <!-- ============ M0 ============ -->
+    <section class="module" id="m0" data-title="Using this on your own" data-num="00">
+      <p class="eyebrow">Start here</p>
+      <h1>Working through this on your own</h1>
+      <p class="standfirst">This resource contains five short modules to help you better understand how Complex Dynamic Systems Theory (CDST) may be used in language teaching and learning. Everything here comes from one source: Achilleas Kostoulas's <a href="https://achilleaskostoulas.com/2024/09/22/complex-dynamic-systems-theory-in-language-education/" target="_blank" rel="noopener">blog post on the theory</a>, which in turn summarises an <a href="https://doi.org/10.1016/B978-0-323-95504-1.00168-X" target="_blank" rel="noopener">encyclopedia article</a> written with Juup Stelma.</p>
+
+      <h2>What the course covers</h2>
+      <ol class="prose">
+        <li><strong>What CDST is</strong>: the names, a working definition, and four classroom patterns you will already recognise.</li>
+        <li><strong>A short history</strong>: how the theory travelled from the sciences into language education, in three phases.</li>
+        <li><strong>Three ways to describe a system</strong>: structural, relational, intentional.</li>
+        <li><strong>Three uses of the theory</strong>: as object theory, as metatheory, as methodology.</li>
+        <li><strong>Implications for teaching</strong>: the research–practice gap, and the case for a shared professional vocabulary.</li>
+      </ol>
+      <p>Each module takes roughly twenty to thirty minutes if you write your answers rather than only think them. You can stop anywhere and come back.</p>
+
+      <h2>How each module is built</h2>
+      <p>The same three parts recur, so you always know where you are:</p>
+      <ul class="prose">
+        <li><strong>Reading</strong> — the argument, with the examples the post itself uses.</li>
+        <li><strong>Try this</strong> — one or two questions about your own teaching. There is no answer key for these; they are the part that makes the theory yours.</li>
+        <li><strong>Check yourself</strong> — questions with an answer and an explanation. Every option tells you why it is right or wrong, so a wrong choice is worth as much as a right one.</li>
+      </ul>
+
+      <div class="box try">
+        <p class="box-label">Before you start</p>
+        <p class="reflect-q">Your name. It goes at the top of the notes you can export as a Word document when you finish.</p>
+        <input type="text" class="name-input" id="learner-name-1" autocomplete="name" placeholder="e.g. Maria Papadopoulou" aria-label="Your name">
+        <p class="saved-note" data-for="learner-name-1"></p>
+        <p class="reflect-q" style="margin-top:18px">Name one class you teach — or one you remember vividly — and keep it in mind for all five modules. Which class, and what makes it distinctive?</p>
+        <textarea id="r0" data-key="r0" data-prompt="The class I am keeping in mind" aria-label="The class I am keeping in mind"></textarea>
+        <p class="saved-note" data-for="r0"></p>
+        <p class="quiet" style="font-size:15px">Modules 3 and 4 both ask you to describe this class, so it pays to pick one you know well.</p>
+      </div>
+
+      <h2>Studying without a group</h2>
+      <p>The post argues that CDST works partly as a <em class="term">shared vocabulary</em>, that is, something you use with other people. If you're engaging with this resource on your own, here are three ways that stand in for that conversation:</p>
+      <ul class="prose">
+        <li><strong>Write short, not long.</strong> Two or three sentences per prompt. The point is to commit to a wording you could defend to a colleague, not to produce an essay.</li>
+        <li><strong>Use the glossary as a test.</strong> If you cannot restate a term in your own words without looking, that is the section to reread.</li>
+        <li><strong>Collect your answers at the end.</strong> The <em class="term">Your notes</em> page gathers everything you have written into one block you can copy into a journal, a staffroom conversation, or a teacher-development session.</li>
+      </ul>
+
+      <div class="box note">
+        <p class="box-label">Where your work is stored</p>
+        <p>Your written answers and your progress are kept in this browser only. They are not sent anywhere and will not appear on another device. Copy anything you want to keep from the <em class="term">Your notes</em> page before you finish.</p>
+      </div>
+
+      <div class="nav-row">
+        <span class="spacer"></span>
+        <button class="btn" data-goto="m1">Begin Module 1 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ M1 ============ -->
+    <section class="module" id="m1" data-title="What CDST is" data-num="01" data-track="1" hidden>
+      <p class="eyebrow">Module 1</p>
+      <h1>What Complex Dynamic Systems Theory is</h1>
+      <p class="standfirst">The theory has collected a great many names. What matters is not the label but the way of looking that all the labels point to.</p>
+
+      <h2>Many names, one perspective</h2>
+      <p>You will meet this body of thought as complexity theory, chaos theory, complex dynamic systems theory, complex dynamical systems theory, complex adaptive systems theory, and more besides. The post's position is that the names all index the same thing: a perspective that focuses on <em class="term">holistic descriptions of structure, activity and outcomes</em>.</p>
+      <p>That gives a working definition:</p>
+
+      <blockquote>
+        <p>In the context of language education, Complex Dynamic Systems Theory (CDST) is a metatheory that can be used to provide a holistic explanation of language learning structure, activity, and outcomes. […] The emergent structures, activity, and outcomes that are subsumed under 'language education' are in part stochastic and in part purpose-driven; CDST, then, represents an attempt to theoretically account for this hybridity.</p>
+        <cite>Kostoulas &amp; Stelma (2026)</cite>
+      </blockquote>
+
+      <p>There are a few words in that definition, which I would like you to consider carefully. <em>Metatheory</em> means CDST is not a rival account of how learners acquire grammar; it is a framework within which such accounts can be built and compared. Module 2 shows how it came to be understood that way. <em>Hybridity</em> names the awkward fact that the theory has to explain two very different things at the same time. The first one is that some of what happens in language education is stochastic (by this I mean that it is a matter of chance and accumulated small differences) and some of it is purpose-driven, that is, done deliberately, for reasons. A theory that only accounted for one of those would not describe teaching terribly well.</p>
+
+      <h2>From the sciences to language education</h2>
+      <p>The theory's origins lie in the sciences — biology and mathematics, for example. Over roughly the last thirty years there has been an increasing drive to use insights from complexity thinking in the social sciences (Byrne &amp; Callaghan, 2013), and in applied linguistics more specifically (Larsen-Freeman &amp; Cameron, 2008a).</p>
+      <p>One caution before going further. Applied linguistics and language education have been drifting apart for some time, and CDST has been used in diverse ways across applied linguistics. This course follows the post's focus: the relevance of the theory to <strong>language teaching and learning</strong>, which is a narrower thing than applied linguistics as a whole. Module 5 returns to why that drift matters.</p>
+
+      <h2>Four patterns you already know</h2>
+      <p>The post's argument for CDST is not that it introduces something unfamiliar. It is that, in retrospect, the parallels between complex systems and language education are difficult to miss. Four of them:</p>
+
+      <h3>Dynamic stability</h3>
+      <p>Teaching adapts to minor change — a new student arrives, a new coursebook is introduced — while preserving its core characteristics. The system absorbs disturbance and stays recognisably itself.</p>
+
+      <h3>Tipping points and catastrophic change</h3>
+      <p>But when enough changes accumulate and push past a tipping point, change can be <em class="term">catastrophic</em>. The term is technical: it describes a sudden, major change, not a calamitous outcome. A catastrophic change can be very welcome.</p>
+
+      <h3>Effort out of proportion to outcome</h3>
+      <p>We know, often from frustrated experience, that the effort we invest in our teaching is not always matched by proportionate outcomes. Equally, a single moment of inspiration can produce extraordinary success. Cause and effect are not reliably to scale.</p>
+
+      <h3>Sensitivity to tiny differences</h3>
+      <p>Two lessons are rarely the same, even with the same lesson plan and similar classes, because minute differences can completely transform the experience. This is the classroom form of what is popularly called the butterfly effect.</p>
+
+      <div class="box try">
+        <p class="box-label">Try this</p>
+        <p class="reflect-q">Which of the four patterns do you recognise most sharply from the class you named? Describe one specific occasion in two or three sentences — what changed, and what happened.</p>
+        <textarea id="r1a" data-key="r1a" data-prompt="Module 1 · A pattern I recognise" aria-label="A pattern I recognise"></textarea>
+        <p class="saved-note" data-for="r1a"></p>
+        <p class="reflect-q" style="margin-top:16px">Now the harder half: was that episode more stochastic or more purpose-driven? What makes you say so?</p>
+        <textarea id="r1b" data-key="r1b" data-prompt="Module 1 · Stochastic or purpose-driven?" aria-label="Stochastic or purpose-driven"></textarea>
+        <p class="saved-note" data-for="r1b"></p>
+      </div>
+
+      <div class="box check">
+        <p class="box-label">Check yourself</p>
+        <div class="q" data-q></div>
+        <div class="q" data-q></div>
+        <div class="q" data-q></div>
+      </div>
+    </section>
+
+    <!-- ============ M2 ============ -->
+    <section class="module" id="m2" data-title="A short history" data-num="02" data-track="1" hidden>
+      <p class="eyebrow">Module 2</p>
+      <h1>A short history of CDST in language education</h1>
+      <p class="standfirst">Thirty years in three phases: a first argument, two decades of energetic but scattered work, and a recent consolidation that changed what kind of theory CDST is.</p>
+
+      <h2>Where it began</h2>
+      <p>It was <strong>Diane Larsen-Freeman</strong> who first argued that many aspects of language and language teaching — grammar, for example — shared properties with complex systems. Her early work, in the 1990s, was immensely influential in popularising CDST in the field.</p>
+
+      <h2>Three phases</h2>
+      <div class="phases">
+        <div class="phase">
+          <span class="p-num">Phase 1</span>
+          <span class="p-years">1997 – 2008</span>
+          <span class="p-name">Initial explorations</span>
+          <p class="p-note">The first arguments that language and language teaching behave like complex systems.</p>
+        </div>
+        <div class="phase">
+          <span class="p-num">Phase 2</span>
+          <span class="p-years">2008 – 2010s</span>
+          <span class="p-name">Proliferation of interest</span>
+          <p class="p-note">Robust theoretical and empirical contributions, but in separate silos and under competing names.</p>
+        </div>
+        <div class="phase">
+          <span class="p-num">Phase 3</span>
+          <span class="p-years">2020s</span>
+          <span class="p-name">Theoretical maturation</span>
+          <p class="p-note">CDST becomes a metatheory: shared vocabulary and common methodological tools.</p>
+        </div>
+      </div>
+
+      <h2>Landmarks of the middle period</h2>
+      <p>The twenty or so years after Larsen-Freeman's early work saw several robust theoretical and empirical contributions. Among the most important:</p>
+      <ul class="prose">
+        <li><strong>Larsen-Freeman and Cameron's seminal volume</strong>, <a href="https://global.oup.com/academic/product/complex-systems-and-applied-linguistics-9780194422444" target="_blank" rel="noopener"><em>Complex Systems and Applied Linguistics</em></a> (2008a).</li>
+        <li><strong>The <a href="https://doi.org/10.1111/j.1467-9922.2009.00533.x" target="_blank" rel="noopener">Five Graces Position Paper</a></strong> (2009), which argued that "Language is a complex adaptive system".</li>
+        <li><strong>An <a href="https://doi.org/10.1075/lllt.29" target="_blank" rel="noopener">edited volume by Verspoor, de Bot and Lowie</a></strong> (2011), bringing together thinking by the 'Groningen group' of CDST scholars.</li>
+        <li><strong>Zoltán Dörnyei's <a href="https://doi.org/10.21832/9781847691293-003" target="_blank" rel="noopener">Second Language Motivational Self System</a>.</strong></li>
+      </ul>
+      <p>Scholarship in this period was fruitful. It was also, in the post's assessment, somewhat disjointed — many different silos of thought, and more than a few different names for similar things. If you have ever suspected that two papers were describing the same idea in incompatible terms, this is the period they probably came from.</p>
+
+      <h2>What changed in the third phase</h2>
+      <p>The important recent development is that CDST has evolved into a <em class="term">metatheory</em>, or 'theory of theories', which provides scholars with a shared vocabulary and common methodological tools with which to conduct their research. The post treats this third period as the point at which CDST in language education attained theoretical maturity.</p>
+      <p>This is the move that makes the rest of the course possible. A metatheory can be described in general terms (Module 3) and put to several distinct uses (Module 4) in a way that a single object theory cannot.</p>
+
+      <div class="box try">
+        <p class="box-label">Try this</p>
+        <p class="reflect-q">Which of the four landmarks, if any, have you met before — in initial training, a course, a conference, or your own reading? If none, which one sounds most likely to be useful to you, and why?</p>
+        <textarea id="r2a" data-key="r2a" data-prompt="Module 2 · Landmarks I have met" aria-label="Landmarks I have met"></textarea>
+        <p class="saved-note" data-for="r2a"></p>
+      </div>
+
+      <div class="box check">
+        <p class="box-label">Check yourself</p>
+        <div class="q" data-q></div>
+        <div class="q" data-q></div>
+        <div class="q" data-q></div>
+      </div>
+    </section>
+
+    <!-- ============ M3 ============ -->
+    <section class="module" id="m3" data-title="Describing the system" data-num="03" data-track="1" hidden>
+      <p class="eyebrow">Module 3</p>
+      <h1>Three ways to describe language education as a system</h1>
+      <p class="standfirst">The encyclopedia article proposes that a complex dynamic system such as language education can be conceptualised in three ways. They are not competing; a full description needs all three.</p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Aspect</th><th scope="col">Highlights</th><th scope="col">Includes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="aspect">Structural</td><td>Entities in the system</td><td>Inventories of system components and subsystems, boundaries</td></tr>
+            <tr><td class="aspect">Relational</td><td>Interconnections in the system</td><td>Affordances, constraints, activity</td></tr>
+            <tr><td class="aspect">Intentional</td><td>'Aboutness' of the system — what the system does or is for</td><td>Outcomes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Structure: what the system is made of</h2>
+      <p>The first move is to focus on the various components that make language education up: students and teachers, coursebooks and syllabuses, policies and practices. Such a list immediately shows two things.</p>
+      <p>Complex dynamic systems are <em class="term">heterogeneous</em>. They comprise things belonging to very different category classes, such as people, things, ideas, and even other systems nested inside them. And they have <em class="term">fuzzy boundaries</em>, because everything in a system connects to entities outside it. Should foreign policy be part of the language education system? How about the salience of foreign music genres like K-pop, which provide opportunities for incidental learning of vocabulary? There is no clean answer, and the fuzziness is a property of the system, not a failure of the description.</p>
+      <p>A structurally oriented description will therefore include:</p>
+      <ol class="prose">
+        <li>the constituent entities of the system;</li>
+        <li>the boundaries of the system;</li>
+        <li>the timescales on which it operates;</li>
+        <li>the things that interact within this time-space.</li>
+      </ol>
+      <p>It will then attempt to explain how these elements connect to produce the system of language education, and how that system interconnects with others, such as mainstream education and language policy.</p>
+
+      <h2>Activity: how the parts relate</h2>
+      <p>The second way is to explain how the structural elements interact. It is important to remember that a system is not just a set of adjacent components. Rather, it is the <strong>relations</strong> between them that matter, and these relations come into being as the components interact.</p>
+      <p>The post's own illustration: "I, Achilleas Kostoulas, am many things to many people, but I am a teacher (with specific, defined roles) <em>in relation to</em> my students and my employers." It is the set of relations that defines the system, and the system is this web of relations.</p>
+      <p>A relation-oriented description should do two things. First, it can explain how these relations construct the system — which is different from listing the entities. Second, it should explain how activity emerges from the structure of the system, and how the system structure is reshaped through activity: how a lesson pattern can become routinised, for instance. Doing that involves identifying two things in particular:</p>
+      <ul class="prose">
+        <li><strong>Constraints</strong>: "I can't use the target language to define a word with this beginner class."</li>
+        <li><strong>Affordances</strong> for action: "What can I do with AI, which was not possible a couple of years ago?"</li>
+      </ul>
+
+      <h2>Intentionality: what the system is about</h2>
+      <p>The third way is the most demanding, and the most consequential. It focuses on the system's <em class="term">intentionality</em>: what it 'is for'.</p>
+      <p>The argument runs like this. Systems do not exist in the physical world in the same sense that you and I, a language textbook and a whiteboard exist. A system is a mental construct, produced by our mind's ability to forge meaningful connections. All the components that make up a system come together in our mind; that is, they become a system when we try to understand how something — an outcome — happens.</p>
+
+      <p class="maxim">Systems do not exist in the physical world. They are products of our minds' capacity to make meaning.</p>
+
+      <p>In philosophy, the connection between an internal construct and something else is called intentionality. It is the property that connects the feeling of love with what one loves, my thinking about a lesson with the lesson itself, an opinion about someone with that person in the real world. In CDST, it is the intentionality of a system that meaningfully connects all the components and their relations. <strong>Different intentionalities will produce descriptions of different systems.</strong></p>
+      <p>Take the consequence seriously. One analyst might connect various elements into a complex dynamic system of <em>language learning</em>; another might connect a similar — though not necessarily identical — set of elements into a system of <em>linguistic imperialism</em>. The two systems will overlap and interpenetrate. Some or most constituents will belong to both, in the same way that one person can be a teacher and a father depending on which system your perspective pigeon-holes them into. What differs is the 'aboutness'.</p>
+      <p>This is also where social uses of the theory part company with scientific ones:</p>
+
+      <blockquote>
+        <p>This CDST view of language education, while informed by the scientific origins of the theory, is distinctly social and native to what makes language education meaningful to its participants.</p>
+        <cite>Kostoulas &amp; Stelma (2026, p. 598)</cite>
+      </blockquote>
+
+      <div class="box try">
+        <p class="box-label">Try this — the central exercise of the course</p>
+        <p class="reflect-q">1. Structure. List five or six components of the class you named, and try to include at least two that are not people. Then name one boundary you are unsure about.</p>
+        <textarea id="r3a" data-key="r3a" data-prompt="Module 3 · Structure of my class" aria-label="Structure of my class"></textarea>
+        <p class="saved-note" data-for="r3a"></p>
+        <p class="reflect-q" style="margin-top:16px">2. Relations. Name one real constraint and one real affordance in that class, in your own words, as the post does.</p>
+        <textarea id="r3b" data-key="r3b" data-prompt="Module 3 · One constraint and one affordance" aria-label="One constraint and one affordance"></textarea>
+        <p class="saved-note" data-for="r3b"></p>
+        <p class="reflect-q" style="margin-top:16px">3. Intentionality. Complete this sentence twice, with two different 'aboutnesses': "Described as a system, this class is about ______." What moves in or out of the description when you switch?</p>
+        <textarea id="r3c" data-key="r3c" data-prompt="Module 3 · Two aboutnesses" aria-label="Two aboutnesses"></textarea>
+        <p class="saved-note" data-for="r3c"></p>
+      </div>
+
+      <div class="box check">
+        <p class="box-label">Check yourself — sort the descriptions</p>
+        <p class="quiet" style="font-size:15px;margin-bottom:14px">Each item below belongs mainly to one of the three aspects. Choose one for each; you will get an explanation either way.</p>
+        <div class="sort" id="sort3"></div>
+        <p class="sort-score" id="sort3-score">0 of 8 answered</p>
+        <div class="q" data-q style="margin-top:22px"></div>
+      </div>
+    </section>
+
+    <!-- ============ M4 ============ -->
+    <section class="module" id="m4" data-title="Three uses of the theory" data-num="04" data-track="1" hidden>
+      <p class="eyebrow">Module 4</p>
+      <h1>Three uses of CDST in language education</h1>
+      <p class="standfirst">Complexity thinking has informed applied linguistics and language education in three main ways. Knowing which one a study is doing tells you what to expect from it — and which kind of work is likely to be useful to you.</p>
+
+      <h2>1. Complexity as an object theory</h2>
+      <p>One way to use CDST is as an <em class="term">object theory</em>: as a way to make sense of particular phenomena such as grammar acquisition or learner progress. Experienced language teachers know these are messy phenomena, and that it is often hard to pinpoint what cause produces every outcome. Two lessons are rarely the same even with similar learners and the same lesson plan; there are always minute, sometimes imperceptible differences that produce large ones.</p>
+      <p>A large strand of research has turned to CDST and attempted to use sophisticated mathematical tools to disentangle all this complexity. This strand, which views complexity as a challenge one needs to overcome mathematically, is what Edgar Morin called <em class="term">restricted complexity</em>.</p>
+      <p>Much useful research has been carried out in this paradigm. Researchers have used tools such as non-linear equations and time-series analysis to describe how things like second language acquisition or motivation develop over time, and what patterns of change or activity we might expect on various timescales. A lot of work by the Groningen group has been informed by this perspective, and there are strands of applied linguistics where it has been both popular and productive.</p>
+
+      <h2>2. Complexity as a metatheory</h2>
+      <p>An alternative perspective — what Morin called <em class="term">generalised complexity</em> — involves using CDST as a broad conceptual metaphor, and mapping onto it the phenomena that interest us in language teaching and learning.</p>
+      <p>A language class, on this view, is a complex dynamic system. Just like the complex systems the natural sciences describe, a class is nested into broader systems such as a school or an educational system, and contains smaller systems nested inside it, such as students. It also overlaps with other systems and has fuzzy boundaries, as students and teachers move in and out of the class.</p>
+      <p>This is not to say that activity in a class must have a one-to-one correspondence with activity in, say, a biological ecology. The claim is more modest and more interesting:</p>
+
+      <p class="maxim">Our capacity to perceive systems in the social world corresponds to the way we make sense of the physical world.</p>
+
+      <p>Once we accept that, it follows that this shared ability can provide us with a way to talk across disciplines, and across teacher–researcher divides.</p>
+      <p>Work in this tradition has tended to be more useful in language education than in the strands of applied linguistics that have diverged from it. It has also been relatively more theoretical and more synthetic than work in the empirical tradition above. Examples — not always explicitly self-described as CDST — include Al-Hoorie et al. (2023), Dörnyei et al. (2014), Tudor (2001), Sampson (2016), and Stelma and Kostoulas (2021). The aim of such work is, ultimately, to help us understand "what is meaningful and meaningless, acceptable and unacceptable, central and peripheral, as theory" (Larsen-Freeman, 2017, p. 21).</p>
+
+      <h2>3. Complexity as a way of understanding language education</h2>
+      <p>A final strand has a methodological focus. Work here aims to develop the procedures and instruments that lend themselves to generating complexity-informed descriptions in the first place. Salient examples include Larsen-Freeman and Cameron's (2008b) article, and more recent contributions by Phil Hiver and Ali Al-Hoorie (2016, 2019).</p>
+      <p>The distinction from the first strand is worth holding on to: the object-theory strand <em>applies</em> tools to explain a phenomenon, while this strand <em>builds</em> the tools and asks what would count as a complexity-informed description at all.</p>
+
+      <div class="box try">
+        <p class="box-label">Try this</p>
+        <p class="reflect-q">Write down one question you would actually like answered about the class you named. Then decide which of the three uses your question calls for — and say what you would need in order to pursue it.</p>
+        <textarea id="r4a" data-key="r4a" data-prompt="Module 4 · My question and the use it calls for" aria-label="My question and the use it calls for"></textarea>
+        <p class="saved-note" data-for="r4a"></p>
+      </div>
+
+      <div class="box check">
+        <p class="box-label">Check yourself</p>
+        <div class="q" data-q></div>
+        <div class="q" data-q></div>
+        <div class="q" data-q></div>
+      </div>
+    </section>
+
+    <!-- ============ M5 ============ -->
+    <section class="module" id="m5" data-title="Implications for teaching" data-num="05" data-track="1" hidden>
+      <p class="eyebrow">Module 5</p>
+      <h1>Implications for teaching</h1>
+      <p class="standfirst">The closing argument of the post is not about explanatory power. It is about who gets to produce knowledge about language teaching, and in whose vocabulary.</p>
+
+      <h2>A widening gap</h2>
+      <p>Applied linguistics is broadening and drifting away from language teaching and learning. The post is careful here: this is not an unwelcome development, but it comes at a cost. It means that the connections among the informing disciplines are lost and — at the same time — the research–practice gap keeps widening.</p>
+
+      <h2>A shared discourse space</h2>
+      <p>What CDST, viewed as a metatheory, provides is a <em class="term">shared discourse space</em>: a place where the people who teach languages and the people who study them can work together to explore meaningful connections between ideas.</p>
+      <p>Despite its name, CDST is an intuitively accessible way of making sense of our language classrooms. Many of the conceptual tools it uses are useful metaphors that we can use to talk about our teaching and our experiences — dynamic stability, tipping points, nested systems, affordances and constraints, aboutness. You have been using them for four modules.</p>
+      <p>Having access to the same 'language' about our profession is, the post argues, one important step towards <strong>redressing inequalities in knowledge production and giving teachers more power</strong>. That is the claim the whole course has been building towards, and it is a political claim as much as a theoretical one.</p>
+
+      <h2>Questions teachers ask</h2>
+      <p>These are the post's own answers to the questions it anticipates. Try answering each one yourself before opening it.</p>
+
+      <details>
+        <summary>What exactly is CDST in simple terms?</summary>
+        <div class="answer"><p>It is a way of looking at language education as a living, evolving system. Instead of isolating individual variables, CDST encourages us to examine how things hang together — students, materials, policies, emotions, classroom interactions — and how small changes can lead to surprising outcomes.</p></div>
+      </details>
+      <details>
+        <summary>Why does CDST matter for teachers?</summary>
+        <div class="answer"><p>Because it describes the classroom as we actually experience it: messy, adaptive, sometimes unpredictable, and rarely linear. CDST offers concepts and metaphors that help teachers articulate what they sense intuitively but cannot always capture within traditional research frameworks.</p></div>
+      </details>
+      <details>
+        <summary>How is CDST different from other approaches in applied linguistics?</summary>
+        <div class="answer"><p>Most traditional approaches assume linearity: X causes Y in a predictable way. CDST rejects this assumption. It embraces non-linearity, nested systems and temporal change, offering a more realistic lens for understanding motivation, progress, classroom dynamics and policy.</p></div>
+      </details>
+      <details>
+        <summary>Isn't CDST too theoretical to be useful in language education?</summary>
+        <div class="answer"><p>It can seem abstract at first, but CDST's value lies in its shared vocabulary. It helps teachers, researchers and policymakers discuss complex classroom phenomena on equal terms. In that sense, it is less abstract than empowering.</p></div>
+      </details>
+      <details>
+        <summary>How does intentionality fit into this version of CDST?</summary>
+        <div class="answer"><p>Intentionality is what makes CDST meaningful in the social sciences. It reminds us that systems exist because <em>we</em> perceive meaningful connections between their components. The same classroom can be seen as part of a system of language learning, of assessment, or even of linguistic imperialism, depending on what it is "about".</p></div>
+      </details>
+      <details>
+        <summary>What does CDST offer that applied linguistics often does not?</summary>
+        <div class="answer"><p>It narrows the research–practice gap. CDST provides a discursive space where the experiences of teachers and the insights of researchers can be integrated, rather than treated as separate worlds. This, arguably, is a step toward greater equity in knowledge production.</p></div>
+      </details>
+
+      <h2>The course in five points</h2>
+      <ul class="prose">
+        <li><strong>CDST describes language education holistically</strong>, by looking at its structures, activities and purposes as interdependent parts of an evolving system.</li>
+        <li><strong>Originating in the sciences</strong>, CDST entered applied linguistics in the 1990s and has since matured into a metatheory offering shared concepts and methodological tools.</li>
+        <li><strong>It highlights familiar classroom realities</strong>: dynamic stability, tipping points, disproportionate effort-to-outcome relationships, and sensitivity to minute contextual differences.</li>
+        <li><strong>Language education can be described</strong> structurally, relationally and intentionally.</li>
+        <li><strong>CDST has informed the field</strong> as object theory, as metatheory, and as methodology.</li>
+      </ul>
+
+      <div class="box try">
+        <p class="box-label">Try this (the last one!)</p>
+        <p class="reflect-q">Explain CDST to a colleague in three sentences, using the class you named as your example. Write it as you would say it in the staffroom, not as you would write it in an assignment.</p>
+        <textarea id="r5a" data-key="r5a" data-prompt="Module 5 · CDST in three sentences" aria-label="CDST in three sentences"></textarea>
+        <p class="saved-note" data-for="r5a"></p>
+        <p class="reflect-q" style="margin-top:16px">And one honest question: what, if anything, are you still unconvinced by?</p>
+        <textarea id="r5b" data-key="r5b" data-prompt="Module 5 · Still unconvinced by" aria-label="Still unconvinced by"></textarea>
+        <p class="saved-note" data-for="r5b"></p>
+      </div>
+
+      <div class="box check">
+        <p class="box-label">Check yourself</p>
+        <div class="q" data-q></div>
+        <div class="q" data-q></div>
+      </div>
+    </section>
+
+    <!-- ============ GLOSSARY ============ -->
+    <section class="module" id="gloss" data-title="Glossary" data-num="—" hidden>
+      <p class="eyebrow">Reference</p>
+      <h1>Glossary</h1>
+      <p class="standfirst">Every term below is defined as the post itself uses it. Use the list as a test: cover the definitions and try to restate each term in your own words.</p>
+      <dl class="gloss" id="gloss-list"></dl>
+    </section>
+
+    <!-- ============ NOTES ============ -->
+    <section class="module" id="notes" data-title="Your notes" data-num="—" hidden>
+      <p class="eyebrow">Your work</p>
+      <h1>Your notes</h1>
+      <p class="standfirst">Everything you have written, gathered in one place. Take it away as a Word document, or copy it into a teaching journal, a portfolio, or an email to a colleague — it is the record of what the course actually did for you.</p>
+      <p class="byline" id="notes-byline" hidden></p>
+
+      <h2>Your name</h2>
+      <p class="quiet" style="font-size:15px;margin-bottom:10px">This appears at the top of the exported document. Leave it blank if you would rather it did not.</p>
+      <input type="text" class="name-input" id="learner-name-2" autocomplete="name" placeholder="e.g. Maria Papadopoulou" aria-label="Your name">
+      <p class="saved-note" data-for="learner-name-2"></p>
+
+      <h2>Export</h2>
+      <p class="quiet" style="font-size:15px;margin-bottom:0">A Word document with your answers set under each module heading, ready to hand in, file in a portfolio, or bring to a development session.</p>
+      <div class="export-row">
+        <button class="btn" id="export-docx">Download as a Word document</button>
+        <span class="saved-note" id="export-status" style="margin:0"></span>
+      </div>
+      <p class="saved-note" id="export-unavailable" hidden style="margin-top:10px">Downloads are not available in this view — use <strong>Copy all notes</strong> below instead.</p>
+
+      <h2>Plain text</h2>
+      <p class="quiet" style="font-size:15px;margin-bottom:10px">These answers live in this browser only. Nothing here is saved anywhere else, so take a copy before you finish.</p>
+      <textarea class="notes-out" id="notes-out" readonly aria-label="Your collected notes"></textarea>
+      <div class="complete-row" style="border-top:0;padding-top:12px;margin-top:12px">
+        <button class="btn ghost" id="copy-notes">Copy all notes</button>
+        <button class="btn ghost" id="refresh-notes">Refresh</button>
+        <span class="saved-note" id="copy-status" style="margin:0"></span>
+      </div>
+      <div class="box note">
+        <p class="box-label">Taking it further on your own</p>
+        <ul class="prose" style="margin-bottom:0">
+          <li><strong>Reread your Module 3 answers in a month.</strong> Structure and relations tend to hold; the 'aboutness' you named is the part most likely to have shifted, and noticing that shift is the theory working.</li>
+          <li><strong>Turn your Module 4 question into something small.</strong> One class, one term, notes after each lesson. The post's case is that complexity thinking is available to teachers, not only to people with time-series data.</li>
+          <li><strong>Find one person to use the vocabulary with.</strong> The argument in Module 5 is about a shared discourse space, and a shared space needs at least two people in it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SOURCES ============ -->
+    <section class="module" id="refs" data-title="Sources" data-num="—" hidden>
+      <p class="eyebrow">Reference</p>
+      <h1>Sources and further reading</h1>
+      <p class="standfirst">This course is based on a single blog post and the encyclopedia article behind it. Everything above is drawn from that post; nothing has been added from elsewhere.</p>
+
+      <h2>The course is based on</h2>
+      <ol class="refs">
+        <li><span class="aut">Kostoulas, A.</span> (2024, revised 2026). <em>Complex Dynamic Systems Theory in language education</em> [Blog post]. <a href="https://achilleaskostoulas.com/2024/09/22/complex-dynamic-systems-theory-in-language-education/" target="_blank" rel="noopener">achilleaskostoulas.com</a></li>
+        <li><span class="aut">Kostoulas, A., &amp; Stelma, J.</span> (2026). Complex dynamic systems theory and language education. In H. Nesi &amp; P. Milin (Eds.), <em>International encyclopedia of language and linguistics</em> (3rd edn., Vol. 8, pp. 596–599). Elsevier. <a href="https://dx.doi.org/10.1016/B978-0-323-95504-1.00168-X" target="_blank" rel="noopener">doi.org/10.1016/B978-0-323-95504-1.00168-X</a> — if you do not have access to the paywalled article, you can download an <a href="https://achilleaskostoulas.com/wp-content/uploads/2024/09/CDST-and-LE-Accepted-Version.pdf" target="_blank" rel="noopener">open access postprint</a>.</li>
+      </ol>
+
+      <h2>Works named in the course</h2>
+      <p class="quiet" style="font-size:15px">These are the works named in the post, listed so you can follow them up. Full bibliographic details are as given in the reference list of the postprint.</p>
+      <ol class="refs">
+        <li><span class="aut">Al-Hoorie, A. H., Hiver, P., Larsen-Freeman, D., &amp; Lowie, W.</span> (2023). From replication to substantiation: A complexity theory perspective. <em>Language Teaching</em>, 56(2), 276–291. <a href="https://doi.org/10.1017/S0261444821000409" target="_blank" rel="noopener">doi.org/10.1017/S0261444821000409</a></li>
+        <li><span class="aut">Byrne, D., &amp; Callaghan, G.</span> (2013). <em>Complexity theory and the social sciences: The state of the art</em>. Routledge.</li>
+        <li><span class="aut">Dörnyei, Z.</span> (2009). The L2 motivational self system. In Z. Dörnyei &amp; E. Ushioda (Eds.), <em>Motivation, language identity and the L2 self</em> (pp. 9–11). Multilingual Matters. <a href="https://doi.org/10.21832/9781847691293-003" target="_blank" rel="noopener">doi.org/10.21832/9781847691293-003</a></li>
+        <li><span class="aut">Dörnyei, Z., Henry, A., &amp; MacIntyre, P. D.</span> (Eds.). (2014). <em>Motivational dynamics in language learning</em>. Multilingual Matters.</li>
+        <li><span class="aut">Five Graces Group</span> (Beckner, C., Blythe, R., Bybee, J., Christiansen, M.-H., Croft, W., Ellis, N. C., Holland, J., Ke, J., Larsen-Freeman, D., &amp; Schoenemann, T.) (2009). Language is a complex adaptive system: Position paper. <em>Language Learning</em>, 59(s1), 1–26. <a href="https://doi.org/10.1111/j.1467-9922.2009.00533.x" target="_blank" rel="noopener">doi.org/10.1111/j.1467-9922.2009.00533.x</a></li>
+        <li><span class="aut">Hiver, P., &amp; Al-Hoorie, A. H.</span> (2016). A dynamic ensemble for second language research: Putting complexity theory into practice. <em>The Modern Language Journal</em>, 100(4), 741–756. <a href="https://doi.org/10.1111/modl.12347" target="_blank" rel="noopener">doi.org/10.1111/modl.12347</a></li>
+        <li><span class="aut">Hiver, P., &amp; Al-Hoorie, A. H.</span> (2019). <em>Research methods for complexity theory in applied linguistics</em>. Multilingual Matters.</li>
+        <li><span class="aut">Larsen-Freeman, D., &amp; Cameron, L.</span> (2008a). <em>Complex systems and applied linguistics</em>. Oxford University Press.</li>
+        <li><span class="aut">Larsen-Freeman, D., &amp; Cameron, L.</span> (2008b). Research methodology on language development from a complex systems perspective. <em>The Modern Language Journal</em>, 92(2), 200–213. <a href="https://doi.org/10.1111/j.1540-4781.2008.00714.x" target="_blank" rel="noopener">doi.org/10.1111/j.1540-4781.2008.00714.x</a></li>
+        <li><span class="aut">Larsen-Freeman, D.</span> (2017). Complexity theory: The lessons continue. In L. Ortega &amp; Z.-H. Han (Eds.), <em>Complexity theory and language development: In celebration of Diane Larsen-Freeman</em> (pp. 11–50). John Benjamins. <span class="quiet">(p. 21 quoted in Module 4.)</span></li>
+        <li><span class="aut">Morin, E.</span> (2007). Restricted complexity, general complexity. In C. Gershenson, D. Aerts &amp; B. Edmonds (Eds.), <em>Worldviews, science and us: Philosophy and complexity</em> (pp. 5–29). World Scientific.</li>
+        <li><span class="aut">Sampson, R. J.</span> (2016). <em>Complexity in classroom foreign language learning motivation: A practitioner perspective from Japan</em>. Multilingual Matters.</li>
+        <li><span class="aut">Stelma, J., &amp; Kostoulas, A.</span> (2021). <em>The intentional dynamics of TESOL</em>. De Gruyter.</li>
+        <li><span class="aut">Tudor, I.</span> (2001). <em>The dynamics of the language classroom</em>. Cambridge University Press.</li>
+        <li><span class="aut">Verspoor, M., de Bot, K., &amp; Lowie, W.</span> (Eds.). (2011). <em>A dynamic approach to second language development: Methods and techniques</em>. John Benjamins. <a href="https://doi.org/10.1075/lllt.29" target="_blank" rel="noopener">doi.org/10.1075/lllt.29</a></li>
+      </ol>
+
+      <h2>Additional reading suggested in the post</h2>
+      <ol class="refs">
+        <li><span class="aut">Bouchard, J.</span> (2021). <em>Complexity, emergence, and causality in applied linguistics: A social realist viewpoint</em>. Springer. <a href="https://doi.org/10.1007/978-3-030-88032-3" target="_blank" rel="noopener">doi.org/10.1007/978-3-030-88032-3</a></li>
+        <li><span class="aut">Kostoulas, A.</span> (2018). <em>A language school as a complex system: Complex systems theory in English language teaching</em>. Peter Lang. <a href="https://doi.org/10.3726/b11892" target="_blank" rel="noopener">doi.org/10.3726/b11892</a></li>
+        <li><span class="aut">Larsen-Freeman, D., &amp; Cameron, L.</span> (2008). <em>Complex systems and applied linguistics</em>. Oxford University Press. <a href="https://global.oup.com/academic/product/complex-systems-and-applied-linguistics-9780194422444" target="_blank" rel="noopener">global.oup.com</a></li>
+        <li><span class="aut">Stelma, J., &amp; Kostoulas, A.</span> (2021). <em>The intentional dynamics of TESOL</em> (Trends in Applied Linguistics 29). De Gruyter. <a href="https://doi.org/10.1515/9781501511165" target="_blank" rel="noopener">doi.org/10.1515/9781501511165</a></li>
+      </ol>
+      <p>The post also links a follow-up discussion, <a href="https://achilleaskostoulas.com/2026/08/08/intentionality/" target="_blank" rel="noopener">Intentionality, Language Education and Complex Dynamic Systems</a>, which goes further into the material covered in Module 3.</p>
+    </section>
+
+    <div class="foot">
+      <p>A self-study course built from Achilleas Kostoulas's post <em>Complex Dynamic Systems Theory in Language Education</em> (2024, revised 2026), which summarises Kostoulas &amp; Stelma (2026). All quotations, examples and references are the post's own. Dates for the three phases follow the post's phases figure.</p>
+    </div>
+
+  </main>
+</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var NS = "cdst-course-v1:";
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(NS + k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(NS + k, v); } catch (e) {} }
+  };
+
+  /* ---------------- content data ---------------- */
+
+  var QUESTIONS = {
+    m1: [
+      {
+        stem: "In this account, the word ‘catastrophic’ describes…",
+        opts: [
+          { t: "a teaching failure that damages learners’ progress", ok: false,
+            fb: "The term is not evaluative here. The post uses it in a strictly technical sense, and notes that it says nothing about whether the change is good or bad." },
+          { t: "a sudden, major change in the system", ok: true,
+            fb: "Yes. The post’s footnote is explicit: ‘catastrophic’ means a sudden, major change rather than a calamitous outcome. A catastrophic change can be exactly what a stuck class needs." },
+          { t: "the gradual drift of a class away from its syllabus", ok: false,
+            fb: "Gradual adjustment while the core holds is dynamic stability. Catastrophic change is what happens once accumulated changes push the system past a tipping point." }
+        ]
+      },
+      {
+        stem: "What do ‘complexity theory’, ‘chaos theory’ and ‘complex adaptive systems theory’ have in common, on this account?",
+        opts: [
+          { t: "They are rival theories making incompatible claims", ok: false,
+            fb: "The post treats the many names as indexing a shared way of thinking rather than as competing theories. The proliferation of labels is a historical accident — Module 2 shows where it came from." },
+          { t: "They all originate specifically in mathematics", ok: false,
+            fb: "Only partly true, and not the point. The post traces origins to the sciences broadly, naming biology and mathematics as examples — but what the names share is a perspective, not a discipline of origin." },
+          { t: "They index a perspective focused on holistic descriptions of structure, activity and outcomes", ok: true,
+            fb: "Yes — and that triad of structure, activity and outcomes is exactly what Module 3 unpacks as the structural, relational and intentional aspects." }
+        ]
+      },
+      {
+        stem: "Calling CDST a ‘metatheory’ means that…",
+        opts: [
+          { t: "it replaces other theories of language learning", ok: false,
+            fb: "No. As a metatheory it supplies shared vocabulary and common methodological tools within which other accounts can be built and compared, rather than displacing them." },
+          { t: "it is a ‘theory of theories’, giving scholars shared vocabulary and common methodological tools", ok: true,
+            fb: "Yes — and the post treats this shift as the point at which CDST in language education reached theoretical maturity, in the 2020s." },
+          { t: "it can only be used to build mathematical models", ok: false,
+            fb: "That is closer to one particular use of the theory — as an object theory, in Morin’s ‘restricted complexity’ — which you will meet in Module 4. The metatheory use is a different thing." }
+        ]
+      }
+    ],
+    m2: [
+      {
+        stem: "Which sequence matches the three phases set out in the post?",
+        opts: [
+          { t: "Proliferation of interest → initial explorations → theoretical maturation", ok: false,
+            fb: "The explorations come first. The post’s order is initial explorations (1997–2008), then proliferation of interest (2008 into the 2010s), then theoretical maturation (2020s)." },
+          { t: "Initial explorations → proliferation of interest → theoretical maturation", ok: true,
+            fb: "Yes: 1997–2008, then 2008 into the 2010s, then the 2020s. The phases figure in the post dates them this way." },
+          { t: "Theoretical maturation → initial explorations → proliferation of interest", ok: false,
+            fb: "Maturation comes last, not first — it is precisely the consolidation of the scattered work produced during the middle phase." }
+        ]
+      },
+      {
+        stem: "The post calls the middle period fruitful, but also…",
+        opts: [
+          { t: "largely empirical, with little theory", ok: false,
+            fb: "Not so — the post says the period produced robust theoretical and empirical contributions. Its criticism is about coordination, not about the balance of theory and data." },
+          { t: "somewhat disjointed, with many ‘silos’ of thought and several names for similar things", ok: true,
+            fb: "Yes. That fragmentation is what made the later move to a metatheory valuable: a shared vocabulary lets the silos talk to one another." },
+          { t: "confined to the Groningen group", ok: false,
+            fb: "The Groningen volume (Verspoor, de Bot &amp; Lowie, 2011) is one of four landmarks named, alongside Larsen-Freeman and Cameron (2008a), the Five Graces paper (2009), and Dörnyei’s Second Language Motivational Self System." }
+        ]
+      },
+      {
+        stem: "Who does the post credit with first arguing that aspects of language and language teaching share properties with complex systems?",
+        opts: [
+          { t: "Diane Larsen-Freeman", ok: true,
+            fb: "Yes. Her early work in the 1990s — on grammar, among other things — was immensely influential in popularising CDST in the field." },
+          { t: "Edgar Morin", ok: false,
+            fb: "Morin supplies the distinction between ‘restricted’ and ‘generalised’ complexity that organises Module 4, not the original argument about language." },
+          { t: "Zoltán Dörnyei", ok: false,
+            fb: "Dörnyei’s Second Language Motivational Self System is named as a landmark of the middle period, not as the starting point." }
+        ]
+      }
+    ],
+    m3: [
+      {
+        stem: "Why, according to the post, does adding intentionality to the description matter?",
+        opts: [
+          { t: "It makes complex systems easier to model mathematically", ok: false,
+            fb: "If anything the reverse. Intentionality is the part of the account that resists mathematisation — it is about meaning, not measurement." },
+          { t: "It is what distinguishes social understandings of CDST from uses of the theory in the sciences", ok: true,
+            fb: "Yes. In the post’s words, this view is “distinctly social and native to what makes language education meaningful to its participants” (Kostoulas &amp; Stelma, 2026, p. 598)." },
+          { t: "It shows that systems exist independently of anyone observing them", ok: false,
+            fb: "The opposite. The post argues that systems do not exist in the physical world at all: they are products of our minds’ capacity to make meaning." }
+        ]
+      }
+    ],
+    m4: [
+      {
+        stem: "Using non-linear equations and time-series analysis to describe how motivation develops over time is an example of…",
+        opts: [
+          { t: "CDST as an object theory", ok: true,
+            fb: "Yes — complexity treated as something to be disentangled with mathematical tools. This is what Morin called ‘restricted complexity’, and much of the Groningen group’s work sits here." },
+          { t: "CDST as a metatheory", ok: false,
+            fb: "The metatheory use is Morin’s ‘generalised complexity’: CDST as a broad conceptual metaphor onto which phenomena are mapped, and it tends to be more theoretical and synthetic than empirical." },
+          { t: "CDST as methodology", ok: false,
+            fb: "Close, and the line is worth being careful about. The methodological strand <em>develops</em> procedures and instruments (Larsen-Freeman &amp; Cameron, 2008b; Hiver &amp; Al-Hoorie, 2016, 2019). Applying tools to explain how a phenomenon unfolds is the object-theory use." }
+        ]
+      },
+      {
+        stem: "Seeing a language class as nested in a school, containing students as smaller systems, and with people moving in and out across fuzzy boundaries — that is…",
+        opts: [
+          { t: "the object-theory use", ok: false,
+            fb: "The object-theory use would try to explain a specific outcome in that class, typically with mathematical tools. What is described here is the conceptual mapping itself." },
+          { t: "the metatheory use, or ‘generalised complexity’", ok: true,
+            fb: "Yes. And the post is careful about the claim: there need be no one-to-one correspondence with a biological ecology. What carries over is our capacity to perceive systems at all." },
+          { t: "the methodological use", ok: false,
+            fb: "No instruments or procedures are being developed here — the class is simply being conceptualised as a system, which is the metatheory use." }
+        ]
+      },
+      {
+        stem: "Which strand does the post describe as more useful in language education, and as relatively more theoretical and synthetic?",
+        opts: [
+          { t: "The object-theory strand", ok: false,
+            fb: "The post credits that strand with much useful research and calls it popular and productive — but in strands of applied linguistics, rather than in language education specifically." },
+          { t: "The metatheory strand", ok: true,
+            fb: "Yes. The post says work in this tradition has been more useful in language education than in the strands of applied linguistics that have diverged from it, and is relatively more theoretical and synthetic." },
+          { t: "The methodological strand", ok: false,
+            fb: "That strand is treated briefly and neutrally — as the place where the procedures and instruments get built, rather than as the one with most to offer teachers directly." }
+        ]
+      }
+    ],
+    m5: [
+      {
+        stem: "What does the post say is the cost of applied linguistics broadening away from language teaching and learning?",
+        opts: [
+          { t: "Teachers lose access to academic journals", ok: false,
+            fb: "The post’s concern is conceptual and political rather than about access: connections among the informing disciplines are lost, and the research–practice gap keeps widening." },
+          { t: "The connections among the informing disciplines are lost, and the research–practice gap keeps widening", ok: true,
+            fb: "Yes — and the post is careful to call the broadening itself “not an unwelcome development”. The cost is real, but it is not an argument against the broadening." },
+          { t: "Research becomes too mathematical for classroom use", ok: false,
+            fb: "That is a fair worry about one strand of CDST work, but it is not the cost the post names here. The cost is lost connection and a widening gap." }
+        ]
+      },
+      {
+        stem: "The closing argument is that a shared ‘language’ about the profession is a step towards…",
+        opts: [
+          { t: "standardising teaching methods across contexts", ok: false,
+            fb: "Nothing in the post argues for standardised practice. A shared vocabulary is for talking across the teacher–researcher divide, not for making classrooms alike." },
+          { t: "redressing inequalities in knowledge production and giving teachers more power", ok: true,
+            fb: "Yes, and note what kind of claim that is: a political one about who produces knowledge about teaching, not only a theoretical one about how classrooms work." },
+          { t: "replacing teacher intuition with research evidence", ok: false,
+            fb: "The post argues in the other direction: CDST gives teachers concepts and metaphors for what they already sense intuitively but cannot always capture in traditional research frameworks." }
+        ]
+      }
+    ]
+  };
+
+  var SORT_ITEMS = [
+    { t: "An inventory of the coursebooks, syllabuses and policies in play", a: "structural",
+      fb: "Structural. This is the list of constituent entities — and note how heterogeneous it is: things, texts and ideas, not only people." },
+    { t: "“I can’t use the target language to define a word with this beginner class”", a: "relational",
+      fb: "Relational. This is the post’s own example of a <em>constraint</em>, which belongs to the relations between components rather than to any one of them." },
+    { t: "Deciding whether your description is about language learning or about linguistic imperialism", a: "intentional",
+      fb: "Intentional. This is the post’s central illustration of ‘aboutness’: the same elements, largely overlapping, but two different systems." },
+    { t: "Whether K-pop belongs inside the system, because it affords incidental vocabulary learning", a: "structural",
+      fb: "Structural. This is a question about boundaries — and the post’s point is that the fuzziness is a property of the system, not a defect in the description." },
+    { t: "How a lesson pattern becomes routinised over a term", a: "relational",
+      fb: "Relational. Activity emerging from structure, and structure being reshaped by activity — the post names routinisation as its example of exactly this." },
+    { t: "The timescales on which the system operates", a: "structural",
+      fb: "Structural. Timescales are the third of the four things the post lists in a structurally oriented description, alongside entities, boundaries, and what interacts in that time-space." },
+    { t: "“What can I do with AI, which was not possible a couple of years ago?”", a: "relational",
+      fb: "Relational. The post’s example of an <em>affordance</em> for action — the mirror image of the constraint above." },
+    { t: "The outcome whose happening we are trying to understand", a: "intentional",
+      fb: "Intentional. The post ties outcomes to intentionality: components become a system when we try to understand how some outcome happens." }
+  ];
+  var SORT_LABELS = { structural: "Structural", relational: "Relational", intentional: "Intentional" };
+
+  var GLOSSARY = [
+    ["Affordance", "A possibility for action that the relations in a system open up. The post’s example: “What can I do with AI, which was not possible a couple of years ago?”", "Module 3"],
+    ["Catastrophic change", "A sudden, major change in a system. The term is used technically, with no implication that the outcome is calamitous.", "Module 1"],
+    ["Constraint", "A limit that the relations in a system place on action. The post’s example: “I can’t use the target language to define a word with this beginner class.”", "Module 3"],
+    ["Dynamic stability", "The capacity of a system to adapt to minor change (e.g., a new student, a new coursebook) while preserving its core characteristics.", "Module 1"],
+    ["Fuzzy boundaries", "The property that a system has no clean edge, because everything in it connects to entities outside it.", "Module 3"],
+    ["Generalised complexity", "Morin’s term for the use of complexity as a broad conceptual framework rather than a mathematical problem to solve; corresponds to the metatheory use of CDST.", "Module 4"],
+    ["Heterogeneity", "The property that a system’s components belong to very different category classes: people, things, ideas, and other systems nested inside it.", "Module 3"],
+    ["Intentionality", "The connection between an internal construct and something else: what a system is ‘about’. What connects the feeling of love with what one loves, or thinking about a lesson with the lesson itself.", "Module 3"],
+    ["Metatheory", "A ‘theory of theories’: a framework providing shared vocabulary and common methodological tools within which particular theories can be built and compared.", "Modules 1, 2, 4"],
+    ["Nested systems", "Systems contained within larger systems: a class within a school within an educational system, and containing students as systems in turn.", "Module 4"],
+    ["Object theory", "A theory used to explain a particular phenomenon (e.g., grammar acquisition, learner progress), as opposed to a framework for theorising.", "Module 4"],
+    ["Purpose-driven", "One half of the hybridity CDST tries to account for: what happens in language education deliberately, for reasons. The other half is stochastic.", "Module 1"],
+    ["Restricted complexity", "Morin’s term for treating complexity as a challenge to be overcome mathematically; corresponds to the object-theory use of CDST.", "Module 4"],
+    ["Shared discourse space", "What CDST as a metatheory is said to provide: a space where those who teach languages and those who study them can explore connections between ideas together.", "Module 5"],
+    ["Stochastic", "Governed by chance and by the accumulation of small differences. The other half of the hybridity, alongside the purpose-driven.", "Module 1"],
+    ["Tipping point", "The threshold past which accumulated change in a system stops being absorbed and produces catastrophic (sudden, major) change instead.", "Module 1"]
+  ];
+
+  /* ---------------- sections and rail ---------------- */
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll(".module"));
+  var tracked = sections.filter(function (s) { return s.dataset.track === "1"; });
+  var railList = document.getElementById("rail");
+  var railBtns = {};
+  var done = {};
+
+  try {
+    var raw = store.get("done");
+    if (raw) { done = JSON.parse(raw) || {}; }
+  } catch (e) { done = {}; }
+
+  sections.forEach(function (sec, i) {
+    if (sec.id === "gloss" && !document.getElementById("rail-sep-1")) {
+      var sep = document.createElement("li");
+      sep.id = "rail-sep-1";
+      sep.innerHTML = '<span class="rail-sep" role="presentation"></span>';
+      railList.appendChild(sep);
+    }
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = '<span class="num">' + sec.dataset.num + '</span>' +
+                  '<span class="label">' + sec.dataset.title + '</span>' +
+                  '<span class="tick" aria-hidden="true">✓</span>';
+    b.addEventListener("click", function () { show(sec.id, true); });
+    railBtns[sec.id] = b;
+    li.appendChild(b);
+    railList.appendChild(li);
+  });
+
+  function paintProgress() {
+    var n = tracked.filter(function (s) { return done[s.id]; }).length;
+    document.getElementById("progress-fill").style.width = (n / tracked.length * 100) + "%";
+    document.getElementById("progress-label").textContent = n + " of " + tracked.length + " modules";
+    tracked.forEach(function (s) {
+      if (railBtns[s.id]) { railBtns[s.id].classList.toggle("done", !!done[s.id]); }
+      var btn = s.querySelector("[data-complete]");
+      if (btn) {
+        btn.classList.toggle("done-state", !!done[s.id]);
+        btn.textContent = done[s.id] ? "✓ Module complete" : "Mark this module complete";
+      }
+    });
+    if (typeof paintByline === "function") { paintByline(); }
+  }
+
+  function show(id, userInitiated) {
+    sections.forEach(function (s) { s.hidden = (s.id !== id); });
+    Object.keys(railBtns).forEach(function (k) {
+      railBtns[k].setAttribute("aria-current", k === id ? "true" : "false");
+    });
+    store.set("last", id);
+    if (id === "notes") { buildNotes(); }
+    if (userInitiated) {
+      var m = document.getElementById("main");
+      var top = m.getBoundingClientRect().top + window.pageYOffset - 80;
+      window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
+    }
+  }
+
+  /* ---------------- build per-module footers ---------------- */
+
+  sections.forEach(function (sec, idx) {
+    var next = sections[idx + 1];
+    var prev = sections[idx - 1];
+    if (sec.id === "m0") { return; }
+
+    if (sec.dataset.track === "1") {
+      var row = document.createElement("div");
+      row.className = "complete-row";
+      var cb = document.createElement("button");
+      cb.className = "btn";
+      cb.type = "button";
+      cb.setAttribute("data-complete", "1");
+      cb.textContent = "Mark this module complete";
+      cb.addEventListener("click", function () {
+        done[sec.id] = !done[sec.id];
+        store.set("done", JSON.stringify(done));
+        paintProgress();
+      });
+      row.appendChild(cb);
+      var hint = document.createElement("span");
+      hint.className = "saved-note";
+      hint.style.margin = "0";
+      hint.textContent = "Kept in this browser only";
+      row.appendChild(hint);
+      sec.appendChild(row);
+    }
+
+    var nav = document.createElement("div");
+    nav.className = "nav-row";
+    if (prev) {
+      var pb = document.createElement("button");
+      pb.className = "btn ghost";
+      pb.type = "button";
+      pb.innerHTML = "&larr; " + prev.dataset.title;
+      pb.addEventListener("click", function () { show(prev.id, true); });
+      nav.appendChild(pb);
+    }
+    nav.appendChild(Object.assign(document.createElement("span"), { className: "spacer" }));
+    if (next) {
+      var nb = document.createElement("button");
+      nb.className = "btn";
+      nb.type = "button";
+      nb.innerHTML = next.dataset.title + " &rarr;";
+      nb.addEventListener("click", function () { show(next.id, true); });
+      nav.appendChild(nb);
+    }
+    sec.appendChild(nav);
+  });
+
+  document.querySelectorAll("[data-goto]").forEach(function (b) {
+    b.addEventListener("click", function () { show(b.dataset.goto, true); });
+  });
+
+  /* ---------------- questions ---------------- */
+
+  function renderQuestion(host, q) {
+    var stem = document.createElement("p");
+    stem.className = "q-stem";
+    stem.innerHTML = q.stem;
+    host.appendChild(stem);
+
+    var wrap = document.createElement("div");
+    wrap.className = "opts";
+    var fb = document.createElement("p");
+    fb.className = "fb";
+    fb.hidden = true;
+    fb.setAttribute("role", "status");
+    fb.setAttribute("aria-live", "polite");
+
+    var letters = ["A", "B", "C", "D"];
+    var buttons = [];
+
+    q.opts.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.innerHTML = '<span class="mark">' + letters[i] + '</span><span>' + o.t + '</span>';
+      b.addEventListener("click", function () {
+        buttons.forEach(function (x) { x.disabled = true; });
+        b.dataset.state = o.ok ? "right" : "wrong";
+        b.querySelector(".mark").textContent = o.ok ? "✓" : "✕";
+        if (!o.ok) {
+          q.opts.forEach(function (oo, j) {
+            if (oo.ok) {
+              buttons[j].dataset.state = "right";
+              buttons[j].querySelector(".mark").textContent = "✓";
+            }
+          });
+        }
+        fb.className = "fb " + (o.ok ? "right" : "wrong");
+        fb.innerHTML = "<strong>" + (o.ok ? "Correct." : "Not this one.") + "</strong> " + o.fb;
+        fb.hidden = false;
+        retry.hidden = false;
+      });
+      buttons.push(b);
+      wrap.appendChild(b);
+    });
+
+    var retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "retry";
+    retry.textContent = "Try this question again";
+    retry.hidden = true;
+    retry.addEventListener("click", function () {
+      buttons.forEach(function (x, i) {
+        x.disabled = false;
+        delete x.dataset.state;
+        x.querySelector(".mark").textContent = letters[i];
+      });
+      fb.hidden = true;
+      retry.hidden = true;
+    });
+
+    host.appendChild(wrap);
+    host.appendChild(fb);
+    host.appendChild(retry);
+  }
+
+  Object.keys(QUESTIONS).forEach(function (mid) {
+    var hosts = document.querySelectorAll("#" + mid + " [data-q]");
+    QUESTIONS[mid].forEach(function (q, i) {
+      if (hosts[i]) { renderQuestion(hosts[i], q); }
+    });
+  });
+
+  /* ---------------- sorting activity ---------------- */
+
+  (function () {
+    var host = document.getElementById("sort3");
+    var scoreEl = document.getElementById("sort3-score");
+    if (!host) { return; }
+    var answered = 0;
+
+    SORT_ITEMS.forEach(function (item) {
+      var row = document.createElement("div");
+      row.className = "sort-row";
+
+      var p = document.createElement("p");
+      p.className = "sort-item";
+      p.innerHTML = item.t;
+      row.appendChild(p);
+
+      var btns = document.createElement("div");
+      btns.className = "sort-btns";
+      var fb = document.createElement("p");
+      fb.className = "sort-fb";
+      fb.hidden = true;
+      fb.setAttribute("aria-live", "polite");
+
+      var made = [];
+      Object.keys(SORT_LABELS).forEach(function (key) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.textContent = SORT_LABELS[key];
+        b.addEventListener("click", function () {
+          var first = made.every(function (x) { return !x.dataset.state; });
+          made.forEach(function (x) { x.disabled = true; });
+          b.dataset.state = (key === item.a) ? "right" : "wrong";
+          if (key !== item.a) {
+            made.forEach(function (x) {
+              if (x.textContent === SORT_LABELS[item.a]) { x.dataset.state = "right"; }
+            });
+          }
+          fb.innerHTML = item.fb;
+          fb.hidden = false;
+          if (first) {
+            answered += 1;
+            scoreEl.textContent = answered + " of " + SORT_ITEMS.length + " answered";
+          }
+        });
+        made.push(b);
+        btns.appendChild(b);
+      });
+
+      row.appendChild(btns);
+      row.appendChild(fb);
+      host.appendChild(row);
+    });
+  })();
+
+  /* ---------------- glossary ---------------- */
+
+  (function () {
+    var host = document.getElementById("gloss-list");
+    if (!host) { return; }
+    GLOSSARY.forEach(function (g) {
+      var d = document.createElement("div");
+      var dt = document.createElement("dt");
+      dt.textContent = g[0];
+      var dd = document.createElement("dd");
+      dd.innerHTML = g[1] + ' <span class="where">' + g[2] + "</span>";
+      d.appendChild(dt);
+      d.appendChild(dd);
+      host.appendChild(d);
+    });
+  })();
+
+  /* ---------------- reflections ---------------- */
+
+  var areas = Array.prototype.slice.call(document.querySelectorAll("textarea[data-key]"));
+  areas.forEach(function (ta) {
+    var saved = store.get(ta.dataset.key);
+    if (saved) { ta.value = saved; }
+    var note = document.querySelector('.saved-note[data-for="' + ta.id + '"]');
+    var timer = null;
+    ta.addEventListener("input", function () {
+      if (timer) { window.clearTimeout(timer); }
+      timer = window.setTimeout(function () {
+        store.set(ta.dataset.key, ta.value);
+        if (note) {
+          note.textContent = ta.value.trim() ? "Saved in this browser" : "";
+        }
+      }, 400);
+    });
+    if (note && ta.value.trim()) { note.textContent = "Saved in this browser"; }
+  });
+
+  /* ---------------- learner name ---------------- */
+
+  var nameInputs = Array.prototype.slice.call(document.querySelectorAll("input.name-input"));
+  function learnerName() {
+    return nameInputs.length ? nameInputs[0].value.trim() : "";
+  }
+  (function () {
+    var saved = store.get("name") || "";
+    nameInputs.forEach(function (inp) {
+      inp.value = saved;
+      var note = document.querySelector('.saved-note[data-for="' + inp.id + '"]');
+      if (note && saved) { note.textContent = "Saved in this browser"; }
+      inp.addEventListener("input", function () {
+        var v = inp.value;
+        nameInputs.forEach(function (other) { if (other !== inp) { other.value = v; } });
+        store.set("name", v);
+        nameInputs.forEach(function (o) {
+          var n = document.querySelector('.saved-note[data-for="' + o.id + '"]');
+          if (n) { n.textContent = v.trim() ? "Saved in this browser" : ""; }
+        });
+        paintByline();
+      });
+    });
+  })();
+
+  function paintByline() {
+    var el = document.getElementById("notes-byline");
+    if (!el) { return; }
+    var nm = learnerName();
+    var n = tracked.filter(function (s) { return done[s.id]; }).length;
+    if (!nm) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = "Notes of <strong>" + esc(nm) + "</strong> · " + n + " of " + tracked.length + " modules marked complete";
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  /* ---------------- collecting written work ---------------- */
+
+  function questionFor(ta) {
+    var el = ta.previousElementSibling;
+    while (el) {
+      if (el.classList && el.classList.contains("reflect-q")) { return el.textContent.trim(); }
+      el = el.previousElementSibling;
+    }
+    return ta.dataset.prompt || "Your answer";
+  }
+
+  function collect() {
+    var groups = [];
+    var byId = {};
+    areas.forEach(function (ta) {
+      var sec = ta.closest(".module");
+      var key = sec ? sec.id : "other";
+      if (!byId[key]) {
+        var num = sec ? sec.dataset.num : "";
+        var title = sec ? sec.dataset.title : "Notes";
+        byId[key] = {
+          heading: (num && num !== "—" && num !== "00")
+            ? ("Module " + String(Number(num)) + " — " + title)
+            : title,
+          items: []
+        };
+        groups.push(byId[key]);
+      }
+      byId[key].items.push({ q: questionFor(ta), a: ta.value.trim() });
+    });
+    return groups;
+  }
+
+  function hasWriting() {
+    return areas.some(function (ta) { return ta.value.trim(); });
+  }
+
+  function buildNotes() {
+    var out = document.getElementById("notes-out");
+    if (!out) { return; }
+    var nm = learnerName();
+    var lines = ["COMPLEXITY FOR TEACHERS — my notes"];
+    if (nm) { lines.push(nm); }
+    lines.push(dateLine());
+    lines.push("");
+    collect().forEach(function (g) {
+      lines.push(g.heading.toUpperCase());
+      lines.push("");
+      g.items.forEach(function (it) {
+        lines.push(it.q);
+        lines.push(it.a ? it.a : "(not yet answered)");
+        lines.push("");
+      });
+    });
+    lines.push("---");
+    lines.push("Based on A. Kostoulas, 'Complex Dynamic Systems Theory in language education',");
+    lines.push("achilleaskostoulas.com, summarising Kostoulas & Stelma (2026).");
+    out.value = hasWriting() ? lines.join("\n") : "You haven't written anything yet. Work through the Try this boxes in each module and your answers will collect here.";
+    paintByline();
+  }
+
+  function dateLine() {
+    try {
+      return new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+    } catch (e) {
+      return new Date().toDateString();
+    }
+  }
+
+  /* ---------------- Word export ---------------- */
+
+  var DOCX_SRC = "https://cdn.jsdelivr.net/npm/docx@9.7.1/dist/index.iife.js";
+  var docxPromise = null;
+  function loadDocx() {
+    if (window.docx) { return Promise.resolve(window.docx); }
+    if (docxPromise) { return docxPromise; }
+    docxPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = DOCX_SRC;
+      s.onload = function () {
+        if (window.docx) { resolve(window.docx); } else { reject(new Error("no global")); }
+      };
+      s.onerror = function () { docxPromise = null; reject(new Error("load failed")); };
+      document.head.appendChild(s);
+    });
+    return docxPromise;
+  }
+
+  function buildDocxBlob(D) {
+    var nm = learnerName();
+    var nDone = tracked.filter(function (s) { return done[s.id]; }).length;
+    var kids = [];
+
+    kids.push(new D.Paragraph({ text: "Complexity for Teachers", heading: D.HeadingLevel.TITLE }));
+    kids.push(new D.Paragraph({
+      children: [new D.TextRun({ text: "Complex Dynamic Systems Theory in language education — self-study notes", italics: true, color: "4E5F6E", size: 24 })],
+      spacing: { after: 240 }
+    }));
+
+    var meta = [];
+    if (nm) { meta.push(new D.TextRun({ text: nm, bold: true, size: 24 })); }
+    meta.push(new D.TextRun({ text: (nm ? "  ·  " : "") + nDone + " of " + tracked.length + " modules marked complete  ·  " + dateLine(), size: 21, color: "4E5F6E" }));
+    kids.push(new D.Paragraph({
+      children: meta,
+      border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: "D5DDE4", space: 8 } },
+      spacing: { after: 360 }
+    }));
+
+    collect().forEach(function (g) {
+      kids.push(new D.Paragraph({ text: g.heading, heading: D.HeadingLevel.HEADING_1 }));
+      g.items.forEach(function (it) {
+        kids.push(new D.Paragraph({ text: it.q, heading: D.HeadingLevel.HEADING_2 }));
+        if (it.a) {
+          it.a.split(/\n+/).forEach(function (para) {
+            kids.push(new D.Paragraph({
+              children: [new D.TextRun({ text: para })],
+              spacing: { after: 160 }
+            }));
+          });
+        } else {
+          kids.push(new D.Paragraph({
+            children: [new D.TextRun({ text: "(not yet answered)", italics: true, color: "7B8A97" })],
+            spacing: { after: 160 }
+          }));
+        }
+      });
+    });
+
+    kids.push(new D.Paragraph({ text: "Source", heading: D.HeadingLevel.HEADING_1 }));
+    kids.push(new D.Paragraph({
+      children: [new D.TextRun({ text: "Kostoulas, A. (2024, revised 2026). Complex Dynamic Systems Theory in language education [Blog post]. achilleaskostoulas.com", size: 20, color: "4E5F6E" })],
+      spacing: { after: 100 }
+    }));
+    kids.push(new D.Paragraph({
+      children: [new D.TextRun({ text: "Kostoulas, A., & Stelma, J. (2026). Complex dynamic systems theory and language education. In H. Nesi & P. Milin (Eds.), International encyclopedia of language and linguistics (3rd edn., Vol. 8, pp. 596–599). Elsevier.", size: 20, color: "4E5F6E" })]
+    }));
+
+    var doc = new D.Document({
+      creator: nm || "Complexity for Teachers",
+      title: "Complexity for Teachers — self-study notes",
+      description: "Self-study notes on Complex Dynamic Systems Theory in language education",
+      styles: {
+        default: {
+          document: { run: { font: "Calibri", size: 22, color: "16202B" }, paragraph: { spacing: { line: 300 } } },
+          title: { run: { font: "Georgia", size: 40, bold: true, color: "16202B" }, paragraph: { spacing: { after: 80 } } },
+          heading1: { run: { font: "Georgia", size: 28, bold: true, color: "A8342A" }, paragraph: { spacing: { before: 400, after: 140 } } },
+          heading2: { run: { font: "Calibri", size: 22, bold: true, color: "2C6B67" }, paragraph: { spacing: { before: 220, after: 80 } } }
+        }
+      },
+      sections: [{
+        properties: { page: { margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } },
+        children: kids
+      }]
+    });
+
+    return D.Packer.toBlob(doc);
+  }
+
+  function safeFilename() {
+    var nm = learnerName().replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "-");
+    return (nm ? nm + "-" : "") + "complexity-for-teachers-notes.docx";
+  }
+
+  (function () {
+    var btn = document.getElementById("export-docx");
+    var status = document.getElementById("export-status");
+    var unavailable = document.getElementById("export-unavailable");
+    if (!btn) { return; }
+    var dl = null;
+    var standalone = false;
+    var busy = false;
+
+    /* Inside a published Artifact the page cannot save a file itself, so it
+       asks the viewer through the downloads capability. Served from anywhere
+       else (a normal web server, or opened straight from disk) an ordinary
+       object-URL download works, so fall back to that. */
+    if (window.claude && typeof window.claude.use === "function") {
+      window.claude.use("downloads").then(function (ns) {
+        dl = ns;
+        if (!ns) { btn.hidden = true; unavailable.hidden = false; }
+      })["catch"](function () {
+        btn.hidden = true;
+        unavailable.hidden = false;
+      });
+    } else {
+      standalone = true;
+    }
+
+    function saveViaAnchor(blob, filename) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      window.setTimeout(function () {
+        if (a.parentNode) { a.parentNode.removeChild(a); }
+        URL.revokeObjectURL(url);
+      }, 1500);
+      return { status: "saved" };
+    }
+
+    btn.addEventListener("click", function () {
+      if (busy) { return; }
+      if (!hasWriting()) {
+        status.textContent = "Nothing written yet — answer a Try this prompt first";
+        return;
+      }
+      busy = true;
+      btn.disabled = true;
+      status.textContent = "Preparing your document…";
+      loadDocx()
+        .then(function (D) { return buildDocxBlob(D); })
+        .then(function (blob) {
+          if (dl) { return dl.save({ filename: safeFilename(), data: blob }); }
+          if (standalone) { return saveViaAnchor(blob, safeFilename()); }
+          throw { code: "unavailable" };
+        })
+        .then(function (res) {
+          status.textContent = (res && res.status === "delivered") ? "Sent on" : "Saved";
+        })
+        ["catch"](function (err) {
+          var code = err && err.code;
+          if (code === "declined") {
+            status.textContent = "";
+          } else if (code === "rate_limited") {
+            status.textContent = "A prompt is already open — try again in a moment";
+          } else if (code === "rejected_extension" || code === "extension_not_enabled") {
+            status.textContent = "Word documents aren't available here — use Copy all notes below";
+          } else if (code === "unavailable" || code === "not_granted" || code === "capability_disabled" || code === "capability_removed") {
+            btn.hidden = true;
+            unavailable.hidden = false;
+            status.textContent = "";
+          } else {
+            status.textContent = "That didn't work — use Copy all notes below instead";
+          }
+        })
+        ["finally"](function () {
+          busy = false;
+          btn.disabled = false;
+        });
+    });
+  })();
+
+  var copyBtn = document.getElementById("copy-notes");
+  var copyStatus = document.getElementById("copy-status");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var out = document.getElementById("notes-out");
+      out.removeAttribute("readonly");
+      out.select();
+      var okMsg = "Copied — paste it wherever you keep your notes";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(out.value).then(function () {
+          copyStatus.textContent = okMsg;
+        })["catch"](function () {
+          copyStatus.textContent = "Text selected — press Ctrl/Cmd+C to copy";
+        })["finally"](function () {
+          out.setAttribute("readonly", "readonly");
+        });
+      } else {
+        copyStatus.textContent = "Text selected — press Ctrl/Cmd+C to copy";
+        out.setAttribute("readonly", "readonly");
+      }
+    });
+  }
+  var refreshBtn = document.getElementById("refresh-notes");
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", function () {
+      buildNotes();
+      copyStatus.textContent = "Updated";
+    });
+  }
+
+  /* ---------------- boot ---------------- */
+
+  buildNotes();
+  paintProgress();
+  var last = store.get("last");
+  var valid = last && sections.some(function (s) { return s.id === last; });
+  show(valid ? last : "m0", false);
+})();
+</script>
+
+</body></html>
