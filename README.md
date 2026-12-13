@@ -14,6 +14,8 @@ reflecting-in-action/
   index.html                      guided reflective cycle for the practicum
 complexity-for-teachers/
   index.html                      self-study course on CDST in language education
+classroom-observation-companion/
+  index.html                      planning, field notes and reflection for observation visits
 ```
 
 Each resource lives in its own folder with an `index.html` inside it, so it is served at a clean address such as `/AL-LE/what-is-applied-linguistics/` and can carry its own images or local copies of libraries without colliding with anything else. To add a resource, create a folder, put its `index.html` inside, and add an `<article>` block to the root `index.html`.
@@ -86,6 +88,19 @@ A self-study course in five modules based on the post [Complex Dynamic Systems T
 Each module combines reading, *Try this* reflection prompts about one class the reader keeps in mind throughout, and *Check yourself* questions where every option carries an explanation. Module 3 adds a sorting activity. A glossary, a sources page and a *Your notes* page complete the course; the notes page gathers the reader's answers for export as a Word document (generated with [docx](https://docx.js.org/) from jsDelivr) or copying as text.
 
 Answers and progress are kept in the browser's local storage, on the reader's own device.
+
+### Classroom Observation Companion
+
+A companion for observing lessons during a teaching placement, based on the posts [Classroom Observation for language teachers: A how-to guide](https://achilleaskostoulas.com/2023/04/21/classsroom-observation-how-to-guide/) and [A classroom observation framework](https://achilleaskostoulas.com/2020/11/11/classroom-observation/). It follows the four steps of the guide:
+
+1. **Meet**: a checklist for the introductory meeting with the host school (introductions, expectations, ethics, the school), with notes.
+2. **Plan**: two or three goals per visit, each tagged with one of the framework's seven aspects (physical, institutional and human context; content of strengths and needs; learning priorities; methodological principles; the critical dimension). A coverage grid flags aspects not yet planned and those planned only once. The focusing questions from the framework can be added as goals.
+3. **Visit**: observation questions, expected behaviours and briefing notes before the lesson; timestamped field notes tagged for beginnings, transitions, critical incidents, endings, departures from the plan and puzzles, with a prompt when a note reads like an interpretation; debrief prompts and a lesson reconstruction afterwards.
+4. **Reflect**: a Date / Observation / Implications table for each aspect, and a closing summary for each.
+
+A practice mode has three exercises built from the guide's examples: sorting low- and high-inference notes, choosing debrief questions, and reconstructing a lesson from field notes.
+
+Work is kept in the browser's local storage, on the participant's own device. It can be printed or saved as a PDF through the browser's print dialogue, or copied as text. The page opens with sample notes adapted from the guide's examples, which a button clears.
 
 ## Privacy
 

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom observation companion</title>
+<meta name="description" content="Plan, record and reflect on classroom observations in language teacher education: an introductory-meeting checklist, a seven-part observation framework, tagged field notes and a reflection matrix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Jost:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EBEBEF,#1C2930);--panel:light-dark(#fff,#24353e);--soft:light-dark(#DCE0E6,#2c404a);--ink:light-dark(#1C2930,#EBEBEF);--mute:light-dark(#4a5d68,#b4c0ca);--line:light-dark(#96A5B2,#55707e);--ocean:#37505d;--slate:#466577;--azure:light-dark(#cbd9e1,#3d5866);--flag:light-dark(#9a5b12,#f0b45c);--flagbg:light-dark(#f6e7d2,#4a3a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:400;letter-spacing:0;line-height:1.15;margin:0 0 .5em}
+h2{font-size:clamp(24px,4vw,32px)}h3{font-size:19px;font-weight:500}
+a{color:inherit}p{margin:0 0 .8em}
+button,.btn{font:500 .75rem/1 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1rem;background:var(--ocean);color:#fff;border:1px solid var(--ocean);border-radius:4px;padding:1rem 1.6rem;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4em}
+button:hover{background:#1C2930;border-color:#1C2930}button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}button.ghost:hover{background:var(--soft)}
+button.mini{padding:.55rem .8rem;min-height:36px;font-size:.68rem}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+input,textarea,select{font:16px/1.45 Jost,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.6rem .7rem;width:100%}
+textarea{min-height:5.5em;resize:vertical}label{display:block;font-size:15px;color:var(--mute);margin:.6rem 0 .25rem}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}.small{font-size:14px;color:var(--mute)}.scroll{overflow-x:auto}
+#printout{display:none}
+@media print{body>*:not(#printout){display:none!important}#printout{display:block;white-space:pre-wrap;font:12pt/1.5 Jost,sans-serif;color:#000}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--soft)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;white-space:normal!important}.stack td::before{content:attr(data-l);display:block;font:500 13px Inter,sans-serif;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--ocean);color:#EBEBEF;padding:22px 0 0}
+.top h1{font-size:clamp(30px,5vw,46px);margin-bottom:.2em}
+.top p{color:#dce4ea;max-width:62ch}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.modes a{color:#EBEBEF;text-decoration:none;padding:.6rem 1rem;border:1px solid #96A5B2;border-radius:4px;font:500 15px Inter,sans-serif;min-height:44px;display:inline-flex;align-items:center}
+.modes a[aria-current=page]{background:#EBEBEF;color:#1C2930;border-color:#EBEBEF}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}
+.steps a{color:#dce4ea;text-decoration:none;padding:12px 6px 14px;border-top:3px solid #466577;font:400 15px Inter,sans-serif;text-align:center}
+.steps a b{display:block;font-weight:500;font-size:12px;color:#96A5B2}
+.steps a[aria-current=step]{border-top-color:#EBEBEF;color:#fff;background:#466577}
+.steps.off{display:none}.top:has(.steps.off){padding-bottom:22px}
+</style>
+<header class="top">
+ <div class="wrap">
+  <h1>Classroom observation companion</h1>
+  <p>Plan your visits, take field notes and turn them into insights for your own teaching, one step at a time. It follows the steps of the <a href="https://achilleaskostoulas.com/2023/04/21/classsroom-observation-how-to-guide/">how-to guide</a> and the <a href="https://achilleaskostoulas.com/2020/11/11/classroom-observation/">observation framework</a>.</p>
+  <nav class="modes" aria-label="Mode"><a href="#meet" id="m-use">Use it on a placement</a><a href="#practise" id="m-prac">Practise</a></nav>
+  <nav class="steps" id="steps" aria-label="Steps">
+   <a href="#meet" data-s="meet"><b>Step 1</b>Meet</a>
+   <a href="#plan" data-s="plan"><b>Step 2</b>Plan</a>
+   <a href="#visit" data-s="visit"><b>Step 3</b>Visit</a>
+   <a href="#reflect" data-s="reflect"><b>Step 4</b>Reflect</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+main.wrap{padding:28px 16px 40px}
+.lead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.lead>div{flex:1 1 420px}
+.box{background:var(--panel);border:3px solid var(--soft);border-radius:30px;padding:20px 22px;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;align-items:start}
+.sample{background:var(--azure);border-radius:4px;padding:10px 14px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--soft);font-size:16px;color:var(--ink);margin:0}
+.chk:first-of-type{border-top:0}.chk input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--ocean)}
+.count{font:500 14px Inter,sans-serif;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:4px;font:400 13px Inter,sans-serif;padding:4px 9px;border-radius:30px;border:1px solid var(--line);background:transparent;color:var(--ink);min-height:32px;text-transform:none;letter-spacing:0}
+.chip[aria-pressed=true]{background:var(--ocean);border-color:var(--ocean);color:#fff}
+.chip:hover{background:var(--soft);color:var(--ink);border-color:var(--line)}.chip[aria-pressed=true]:hover{background:#1C2930;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.4rem 0}
+.hint{font-size:14px;color:var(--flag);background:var(--flagbg);border-radius:4px;padding:6px 10px;margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hidden{display:none!important}
+</style>
+<main class="wrap">
+ <div id="sample" class="sample"><span>Sample notes, adapted from the guide's own examples, are loaded so you can see how it works. Your work is saved in this browser only.</span><button class="mini ghost" id="fresh">Start a fresh observation</button></div>
+
+ <section id="v-meet" aria-labelledby="h-meet">
+  <div class="lead"><div><h2 id="h-meet">Your introductory meeting</h2><p>This is your first contact with the host school: a chance to learn about the school, agree on expectations, settle ethical and administrative questions, and get to know the premises.</p></div><span class="count" id="meet-count"></span></div>
+  <div class="grid2" id="meet-list"></div>
+ </section>
+
+ <section id="v-plan" class="hidden" aria-labelledby="h-plan">
+  <div class="lead"><div><h2 id="h-plan">Plan your observations</h2><p>A classroom is dense with information, so set two or three goals for each visit. Aim to cover every part of the framework, and plan the important parts more than once. It helps to share this plan with the class teacher.</p></div></div>
+  <style>
+  .cov{width:100%;border-collapse:collapse;font-size:15px}
+  .cov th,.cov td{padding:8px 6px;border-top:1px solid var(--soft);text-align:center}
+  .cov th:first-child,.cov td:first-child{text-align:left}
+  .cov thead th{font:500 13px Inter,sans-serif;color:var(--mute);border-top:0}
+  .dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--ocean)}
+  .tag{font:500 12px Inter,sans-serif;padding:3px 8px;border-radius:30px;white-space:nowrap}
+  .t-gap{background:var(--flagbg);color:var(--flag)}.t-once{background:var(--soft);color:var(--mute)}.t-ok{background:var(--azure);color:var(--ink)}
+  .area{font:500 12px Inter,sans-serif;color:var(--mute);display:block}
+  .goal{border-top:1px solid var(--soft);padding:10px 0}
+  .vhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+  details.fw{border-top:1px solid var(--soft);padding:8px 0}details.fw summary{cursor:pointer;font:500 16px Inter,sans-serif;padding:6px 0;min-height:36px}
+  .fw ul{margin:.3rem 0 .6rem;padding-left:1.1rem}.fw li{margin:.25rem 0}
+  .qbtn{background:none;border:0;color:var(--ink);font:16px/1.45 Jost,sans-serif;text-transform:none;letter-spacing:0;padding:2px 0;min-height:0;text-align:left;display:inline;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+  .qbtn:hover{background:none;color:var(--slate)}
+  </style>
+  <div class="grid2">
+   <div>
+    <div class="box"><h3>Coverage across visits</h3><p class="small" id="cov-sum"></p><div class="scroll"><table class="cov" id="cov"></table></div></div>
+    <div class="box"><h3>The framework</h3><p class="small">Pick an aspect to see its focusing questions. Choose a question to add it as a goal for the visit you are editing.</p><div id="fw"></div></div>
+   </div>
+   <div id="visits-plan"></div>
+  </div>
+ </section>
+
+ <section id="v-visit" class="hidden" aria-labelledby="h-visit">
+  <div class="lead"><div><h2 id="h-visit">Conduct a visit</h2><p>Each visit has three stages: preparing, observing, and debriefing and reconstructing the lesson.</p></div><div><label for="vsel">Visit</label><select id="vsel"></select></div></div>
+  <style>
+  .note{border-top:1px solid var(--soft);padding:10px 0;display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:4px 12px;align-items:start}
+  .note time{font:500 14px Inter,sans-serif;color:var(--mute);padding-top:2px}
+  .note .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.note .meta button{margin-left:auto}
+  .flagmark{font:500 12px Inter,sans-serif;padding:2px 8px;border-radius:30px;background:var(--soft);color:var(--ink)}
+  .avoid{color:var(--flag)}.better{color:var(--slate)}
+  .ql{list-style:none;padding:0;margin:.3rem 0}.ql li{padding:4px 0}
+  </style>
+  <div class="grid2">
+   <div class="box"><h3>Before the visit</h3>
+    <label for="b-q">Two or three observation questions</label><textarea id="b-q" data-f="questions"></textarea>
+    <p class="small">Your plan's goals for this visit: <span id="b-goals"></span></p>
+    <label for="b-b">What behaviours would you expect to see?</label><textarea id="b-b" data-f="behaviours" placeholder="If the learners find the topic uninteresting, they will probably spend a lot of group work time in off-task discussion"></textarea>
+    <label for="b-br">Pre-observation briefing with the teacher</label><textarea id="b-br" data-f="briefing" placeholder="Why should this speaking task come before reading the text? Where would you like me to sit?"></textarea>
+   </div>
+   <div class="box"><h3>During the visit</h3>
+    <p class="small">Record what is happening, who is doing it and how. Leave the whys for later. Pay special attention to beginnings, transitions, critical incidents and endings, and to any departure from the lesson plan.</p>
+    <div class="row"><div style="flex:0 0 7.5em"><label for="n-time">Time</label><input id="n-time" type="time"></div><div style="flex:1 1 12em"><label for="n-asp">Framework aspect</label><select id="n-asp"></select></div></div>
+    <label for="n-text">Note</label><textarea id="n-text" placeholder="Listening: ss using mobile devices to listen to podcast and take notes; T. working individually with one learner"></textarea>
+    <div id="n-hint" class="hint hidden"></div>
+    <div class="chips" id="n-tags"></div>
+    <div class="row"><button id="n-add">Add note</button><span class="small" id="n-err" role="status"></span></div>
+    <div id="notes" style="margin-top:12px"></div>
+   </div>
+   <div class="box"><h3>Debrief with the teacher</h3>
+    <p class="small">Give a short account of the lesson from your notes and invite the teacher's remarks. "Why" questions can make teachers defensive, so try phrasing them as requests for advice.</p>
+    <ul class="ql">
+     <li><span class="avoid">Avoid:</span> How do you feel about this lesson?</li>
+     <li><span class="better">Better:</span> Was this a typical lesson for this class?</li>
+     <li><span class="better">Better:</span> Was the students' behaviour different? How so?</li>
+     <li><span class="avoid">Avoid:</span> Why did you ignore those students in the back row who kept talking?</li>
+     <li><span class="better">Better:</span> What should I do if students are talking during the lesson?</li>
+    </ul>
+    <label for="d-n">Debrief notes</label><textarea id="d-n" data-f="debrief"></textarea>
+   </div>
+   <div class="box"><h3>Reconstruct the lesson</h3>
+    <p class="small">Re-read the lesson plan and your notes. Which of your questions do they answer, and what is still open? Look for patterns, sometimes across lessons. Then retell the lesson as a narrative, moving gradually towards the whys.</p>
+    <label for="r-n">Lesson reconstruction</label><textarea id="r-n" data-f="reconstruct" style="min-height:9em"></textarea>
+   </div>
+  </div>
+ </section>
+
+ <section id="v-reflect" class="hidden" aria-labelledby="h-reflect">
+  <div class="lead"><div><h2 id="h-reflect">Reflect on your observation</h2><p>Gather everything you observed about one aspect of the framework, note what it means for your own teaching, and sum it up. Work through all seven aspects, or group them into the framework's three areas.</p></div><div class="row"><button class="ghost" id="printall">Print or save as PDF</button><button class="ghost" id="copyall">Copy everything as text</button></div></div>
+  <style>
+  .mx{width:100%;border-collapse:collapse;font-size:16px}
+  .mx th,.mx td{padding:10px 8px;border-top:1px solid var(--soft);text-align:left;vertical-align:top}
+  .mx thead th{font:500 13px Inter,sans-serif;color:var(--mute);border-top:0}
+  .mx td:first-child{white-space:nowrap;font:500 14px Inter,sans-serif;color:var(--mute)}
+  .mx textarea{min-height:4em}
+  #copybox{margin-top:12px}
+  </style>
+  <div id="copybox" class="hidden box"><label for="copytext">Your observation as text. Select it and copy.</label><textarea id="copytext" style="min-height:14em" readonly></textarea></div>
+  <div class="chips" id="rx-asp" role="group" aria-label="Framework aspect"></div>
+  <div class="box"><h3 id="rx-title"></h3><p class="small" id="rx-desc"></p>
+   <div class="scroll"><table class="mx stack" id="mx"><thead><tr><th>Date</th><th>Observation</th><th>Implications for my teaching</th></tr></thead><tbody></tbody></table></div>
+   <label for="rx-sum">What advice would you give a teacher who was about to teach in this class?</label><textarea id="rx-sum"></textarea>
+  </div>
+  <div class="box" id="untagged-box"><h3>Notes without an aspect</h3><p class="small">Give each note an aspect so that it appears in the right table.</p><div id="untagged"></div></div>
+ </section>
+
+ <section id="v-practise" class="hidden" aria-labelledby="h-prac">
+  <div class="lead"><div><h2 id="h-prac">Practise before your placement</h2><p>Three short exercises, built from the examples in the how-to guide.</p></div></div>
+  <style>
+  .ex{border-top:1px solid var(--soft);padding:12px 0}
+  .ex blockquote{margin:0 0 8px;font-size:17px}
+  .fb{font-size:15px;margin-top:6px;padding:8px 12px;border-radius:4px;background:var(--soft)}
+  .fb.ok{background:var(--azure)}
+  </style>
+  <div class="grid2">
+   <div class="box"><h3>Low or high inference?</h3><p class="small">Low-inference notes record what is happening, who is doing it and how. High-inference notes guess at why, or evaluate.</p><div id="ex1"></div><p class="small" id="ex1-score"></p></div>
+   <div class="box"><h3>Debrief questions</h3><p class="small">Which questions would you ask the teacher after a lesson, and which would you avoid?</p><div id="ex2"></div><p class="small" id="ex2-score"></p></div>
+  </div>
+  <div class="box"><h3>From field notes to a lesson reconstruction</h3>
+   <div class="grid2"><div><p class="small">Field notes</p><blockquote id="ex3-notes" style="margin:0"></blockquote></div>
+   <div><label for="ex3-a">Your reconstruction</label><textarea id="ex3-a" style="min-height:9em"></textarea><div class="row" style="margin-top:8px"><button id="ex3-show">Compare with the guide</button></div><div id="ex3-model" class="fb hidden"></div></div></div>
+  </div>
+ </section>
+</main>
+
+<style>
+footer{background:#1C2930;color:#c9d3da;padding:26px 0;font-size:15px}
+footer a{color:#EBEBEF}footer p{max-width:75ch}
+</style>
+<footer><div class="wrap">
+ <p>Based on <a href="https://achilleaskostoulas.com/2023/04/21/classsroom-observation-how-to-guide/">Classroom observation for language teachers: A how-to guide</a> (2023) and <a href="https://achilleaskostoulas.com/2020/11/11/classroom-observation/">A classroom observation framework</a> (2020) by Achilleas Kostoulas. Printable resources: <a href="https://doi.org/10.5281/zenodo.24202596">doi.org/10.5281/zenodo.24202596</a>.</p>
+ <p>Everything you write stays in this browser, on this device. Nothing is sent anywhere. Even so, leave out learners' names and anything else that could identify them, and follow the consent arrangements you agreed with the school.</p>
+ <p>More open resources: <a href="https://resources.achilleaskostoulas.com/">resources.achilleaskostoulas.com</a> · About the printable pack: <a href="https://achilleaskostoulas.com/classroom-observation-resources/">Classroom observation resources</a></p>
+ <p class="small" style="color:#96A5B2">© 2026 Achilleas Kostoulas | Applied Linguistics &amp; Language Teacher Education</p>
+</div></footer>
+<pre id="printout"></pre>
+
+<script>
+{
+const A=[
+ {id:'phys',area:'Context',name:'Physical aspects',d:'The space, time and resources available for learning. They constrain activity and create opportunities.',q:['What is the classroom/learning space like?','What kinds of activities are possible/hard to implement? Why?','What aspects of the learning space can change?','What resources are learners expected to provide on their own?','What resources are provided to the learners?','What resources are teachers expected to bring with them?','What resources are available in the classroom/learning space?','What resources are available in the vicinity of the classroom/learning space?','Who can use these resources? If permission/authorisation is required, what is the process of obtaining one?']},
+ {id:'inst',area:'Context',name:'Institutional aspects',d:'The rules, norms and expectations associated with teaching and learning in this classroom.',q:['What are the rules of the school/organisation?','What are the established norms of this learning group?','Do learners tend to arrive late or leave early?','How regular is attendance?','Who (if anyone) is responsible for recording attendance?','What are the aims of the syllabus for this learning group?','Are there any immediate goals to be met (e.g., assessment)?','How often does the class/learning group meet? For how long?']},
+ {id:'hum',area:'Context',name:'Human aspects',d:'The linguistic and cultural capital people bring to class, their feelings and preferences, and the dynamics among them.',q:['How old are the learners?','What is the gender distribution like?','What is their origin and cultural background?','What is their academic background/literacy level?','How proficient are they in the target language?','What linguistic skills can they draw upon from other languages they know?','What language can they fall back to if they face difficulties in the target language?','Are there any interpersonal issues you need to be aware of?','What are the classroom dynamics like?']},
+ {id:'cont',area:'Strengths and needs',name:'Content of strengths and needs',d:'What the learners are confident with, and what must be taught. Use whichever perspective helps you understand this classroom.',g:[
+  ['Communicative perspective',['In what situations are learners most likely to use the target language?','To what extent can learners solve communication problems? What strategies do they deploy?','To what extent can learners produce coherent and cohesive speech/text? What, if any, amount of preparation/scaffolding do they need?','How aware are learners of communication norms for the setting, role, and type of interaction?','To what extent can learners produce speech/text that is grammatically accurate? To what extent do mistakes impede communication?']],
+  ['Skills perspective',['What types of texts do the learners engage with in class?','What types of texts do the learners engage with outside class?','How fluent are the learners?','How accurate is their output?','How confident do they appear?','How balanced are their oral and written proficiency?','How balanced are their receptive and productive skills?']],
+  ['Form perspective',['How comprehensible is the learners’ pronunciation? Are there any sounds or sound patterns that learners have difficulty with?','What can the learners already do with writing? Are the learners facing any challenges?','What aspects of grammar are the learners already familiar with?','What aspects of syntax have already been taught? Are the learners facing challenges with word order?','How familiar are the learners with the conventions of various text genres with which they are engaging?']],
+  ['Topics perspective',['What themes and topics do the learners engage with in class?','What themes and topics seem most relevant to their everyday life?','What themes and topics are likely to appeal to them?','Are there any themes and topics that are likely to offend sensitivities?','Are there any themes and topics that will generate tension among learners or trigger emotional responses?']]]},
+ {id:'prio',area:'Strengths and needs',name:'Learning priorities',d:'Three types of need, after Nation and Macalister (2010), that help you decide what comes first.',g:[['Types of need',['Necessities: future-oriented, urgent needs, usually posed by the institutional context.','Lacks: skills or knowledge that learners have not acquired, and which hinder their progress or their ability to live out their lives.','Wants: non-urgent (but not unimportant) needs that reflect the learners’ personal preferences.']]],
+  note:'It is often hard to find out about learners’ needs from observation alone.'},
+ {id:'meth',area:'Methods',name:'Methodological principles',d:'The principles that underpin the lesson, drawing on Kumaravadivelu’s postmethod framework. Read these questions as examples.',q:['What does the teacher do to maximise learning opportunities?','In what ways does negotiated interaction take place in the class?','What attempts are made to promote the learners’ autonomy?','In what ways does the teacher try to foster language awareness?','How does the teacher / do the materials contextualise linguistic input?','In what ways are language skills practised in class?','How is the social relevance of the lesson ensured?','In what ways does the lesson build the participants’ (learners’ and teacher’s) cultural consciousness?']},
+ {id:'crit',area:'Methods',name:'Critical dimension',d:'Whether pedagogical choices help to empower learners, especially learners from vulnerable populations.',q:['Does teaching and learning discourage essentialism? How do the teacher and materials avoid reducing learners to stereotypes?','Does teaching and learning highlight individual identities?','Is teaching and learning participatory and collaborative?','Is teaching and learning locally situated and socially mediated?','Is teaching and learning transformative? To what extent do the learning activities encourage learners to think about their status quo?']}
+];
+const AN=Object.fromEntries(A.map(a=>[a.id,a]));
+const MEET=[
+ ['Introductions',[['m1','Meet the school head, the class teacher(s) and administrators'],['m2','Explain the purpose of your observation, and find out what they expect'],['m3','Find out how to contact the school and the teachers, which channel they prefer, and how much notice they need'],['m4','Give them your own contact details and availability']]],
+ ['Expectations',[['m5','Agree on the timeframe of your visits'],['m6','Ask whether you can have lesson plans in advance, and time for a debriefing after lessons'],['m7','Clarify your role in the classroom: a non-participant observer, or a more participating one (for example, as a teaching assistant)']]],
+ ['Ethics',[['m8','Explain why you are visiting, how you will record (notes, audio or video), and how the data will be stored and reported'],['m9','Arrange an information sheet for the learners'],['m10','Find out the school’s procedure for written informed consent, and obtain it from the teacher(s) and learners']]],
+ ['The school',[['m11','Find the classrooms and the way from the teachers’ lounge, the supply room and staff toilets, and who has the keys'],['m12','Find out what equipment is available, how to use it, and how to check it out and return it'],['m13','Learn when lessons start and finish, when breaks take place, and the policy on tardiness'],['m14','Ask about any special policies, such as a dress code or rules about socialising with students']]]
+];
+const TAGS=[['begin','Beginning'],['trans','Transition'],['crit','Critical incident'],['end','Ending'],['dev','Departs from plan'],['puz','? Puzzling']];
+const TN=Object.fromEntries(TAGS);
+const INF=['seems','seemed','appears to','bored','confused','annoyed','angry','embarrassed','happy','enjoyed','because','too hard','too easy','obviously','clearly','wanted to','tried to','didn\'t understand','frustrated','interested','lazy','good ','bad ','excellent','poor '];
+const EX1=[
+ {t:'T. addresses student A by name. No response; teacher repeats question in L1, says name again and points to student. Student corrects pronunciation of his name, answers question. T. acknowledges answer, repeats name correctly, louder voice.',a:'low',w:'It records who did what and how, without guessing at reasons.'},
+ {t:'Teacher asks student whose name she has forgotten (?). The student corrects the teacher and answers the question correctly. The teacher is annoyed but acknowledges his answer, repeating his name angrily.',a:'high',w:'"Forgotten", "annoyed" and "angrily" are guesses about what the teacher thought and felt.'},
+ {t:'As T. reads the text, students interrupt her frequently asking what various words mean. Much whispering among them as they suggest various translations in their L1.',a:'low',w:'It describes what the students did and said.'},
+ {t:'The text is too hard, and the students are confused.',a:'high',w:'It evaluates the text and interprets the students’ state of mind.'}
+];
+const EX2=[
+ {t:'How do you feel about this lesson?',a:'avoid',w:'The guide lists this as a question to avoid.'},
+ {t:'Was this a typical lesson for this class?',a:'better',w:'The guide suggests this as a better question.'},
+ {t:'Was the students’ behaviour different? How so?',a:'better',w:'The guide suggests this as a better question.'},
+ {t:'Why did you ignore those students in the back row who kept talking?',a:'avoid',w:'However well-intentioned, "why" questions can make teachers defensive.'},
+ {t:'What should I do if students are talking during the lesson?',a:'better',w:'It raises the same incident as a request for advice.'}
+];
+const EX3N='T. addresses student A by name. No response; teacher repeats question in L1, says name again and points to student. Student corrects pronunciation of his name, answers question. T. acknowledges answer, repeats name correctly, louder voice. … T. nominates student A to read text. She repeats his name in a markedly louder voice, making eye contact. Student reads text; interrupted by T. (“thank you, (NAME)”)';
+const EX3M='Something interesting happened when the teacher was checking homework. While nominating students, she mispronounced a student’s name; the student initially ignored her and then corrected her – I am not sure whether this was an act of defiance. For the rest of the lesson, the teacher kept asking him questions, always making sure she enunciated his name in an exaggerated way. At the time it seemed to me like bullying, but she later (debriefing) said that she felt embarrassed and was trying to learn his name.';
+
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const KEY='obs-companion-v1';
+
+function sample(){
+ const v1={id:'v1',date:'21 Sep',goals:[{id:uid(),text:'Understand how each language is used in class',asp:['hum']},{id:uid(),text:'What is the classroom space like, and what does it make possible?',asp:['phys']}],before:{questions:'How are the learners’ other languages used in this class?\nWhat kinds of activities does the room make possible?',behaviours:'If learners fall back on their other languages, I may hear whispered translations during reading.',briefing:'Asked where I should sit: at the back, near the window.'},
+  notes:[{id:'n1',time:'09:05',text:'Listening: ss using mobile devices to listen to podcast and take notes; T. working individually with one learner.',tags:['begin'],asp:'phys'},{id:'n2',time:'09:20',text:EX1[0].t,tags:['crit'],asp:'hum'},{id:'n3',time:'09:32',text:EX1[2].t,tags:[],asp:'cont'},{id:'n4',time:'09:40',text:'Several students absent; two arrive after the start.',tags:[],asp:'inst'}],
+  debrief:'Asked whether this was a typical lesson. T. said she had felt embarrassed about mispronouncing a student’s name and was trying to learn it.',reconstruct:EX3M};
+ const v2={id:'v2',date:'22 Sep',goals:[{id:uid(),text:'How appropriate is the coursebook for this group of learners?',asp:['cont']},{id:uid(),text:'How regular is attendance?',asp:['inst']},{id:uid(),text:'What are the classroom dynamics like?',asp:['hum']}],before:{questions:'',behaviours:'',briefing:''},notes:[{id:'n5',time:'10:10',text:'Several students absent or tardy.',tags:[],asp:'inst'}],debrief:'',reconstruct:''};
+ const v3={id:'v3',date:'25 Sep',goals:[{id:uid(),text:'What does the teacher do to maximise learning opportunities?',asp:['meth']}],before:{questions:'',behaviours:'',briefing:''},notes:[{id:'n6',time:'09:00',text:'Several students absent or tardy.',tags:[],asp:'inst'}],debrief:'',reconstruct:''};
+ return {sample:true,meet:{m1:true,m2:true,m3:true,m5:true,m7:true,m8:true,m10:false,m11:true},meetNotes:{},visits:[v1,v2,v3],cur:'v1',edit:'v2',impl:{n4:'Ensure that there are many revision opportunities. Extended group projects will be hard to implement.',n5:'',n6:''},sum:{},rx:'inst',ex1:{},ex2:{}};
+}
+function blank(){return {sample:false,meet:{},meetNotes:{},visits:[{id:uid(),date:'Visit 1',goals:[],before:{questions:'',behaviours:'',briefing:''},notes:[],debrief:'',reconstruct:''}],cur:null,edit:null,impl:{},sum:{},rx:'phys',ex1:{},ex2:{}}}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.visits))S=sample();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const V=id=>S.visits.find(v=>v.id===id)||S.visits[0];
+const fixCur=()=>{if(!S.visits.some(v=>v.id===S.cur))S.cur=S.visits[0].id;if(!S.visits.some(v=>v.id===S.edit))S.edit=S.visits[0].id};
+const vName=(v,i)=>v.date||('Visit '+(i+1));
+const allNotes=()=>S.visits.flatMap((v,i)=>v.notes.map(n=>({...n,vd:vName(v,i)})));
+
+function renderSample(){$('#sample').classList.toggle('hidden',!S.sample)}
+
+function renderMeet(){
+ const all=MEET.flatMap(g=>g[1]);const done=all.filter(x=>S.meet[x[0]]).length;
+ $('#meet-count').textContent=done+' of '+all.length+' done';
+ $('#meet-list').innerHTML=MEET.map((g,gi)=>`<div class="box"><h3>${g[0]}</h3>${g[1].map(x=>`<label class="chk"><input type="checkbox" data-m="${x[0]}" ${S.meet[x[0]]?'checked':''}>${x[1]}</label>`).join('')}<label for="mn${gi}">Notes</label><textarea id="mn${gi}" data-mn="${gi}">${esc(S.meetNotes[gi]||'')}</textarea></div>`).join('');
+}
+
+function cover(){return A.map(a=>{const per=S.visits.map(v=>v.goals.some(g=>g.asp.includes(a.id)));return {a,per,n:per.filter(Boolean).length}})}
+function renderPlan(){
+ fixCur();
+ const c=cover();const planned=c.filter(r=>r.n).length,rep=c.filter(r=>r.n>1).length;
+ $('#cov-sum').textContent=`${planned} of 7 aspects planned, ${rep} of them more than once.`;
+ $('#cov').innerHTML=`<thead><tr><th>Aspect</th>${S.visits.map((v,i)=>`<th>${esc(vName(v,i))}</th>`).join('')}<th></th></tr></thead><tbody>${c.map(r=>`<tr><td><span class="area">${r.a.area}</span>${r.a.name}</td>${r.per.map(p=>`<td>${p?'<span class="dot" aria-label="planned"></span>':''}</td>`).join('')}<td>${r.n===0?'<span class="tag t-gap">Gap</span>':r.n===1?'<span class="tag t-once">Once</span>':'<span class="tag t-ok">Repeated</span>'}</td></tr>`).join('')}</tbody>`;
+ $('#fw').innerHTML=A.map(a=>{const groups=a.g||[['Focusing questions',a.q]];return `<details class="fw"><summary>${a.name} <span class="area" style="display:inline">· ${a.area}</span></summary><p class="small">${a.d}</p>${groups.map(g=>`<p class="small" style="margin:.4rem 0 0">${g[0]}</p><ul>${g[1].map(q=>`<li><button class="qbtn" data-q="${esc(q)}" data-qa="${a.id}">${esc(q)}</button></li>`).join('')}</ul>`).join('')}${a.note?`<p class="small">${a.note}</p>`:''}</details>`}).join('');
+ $('#visits-plan').innerHTML=S.visits.map((v,i)=>`<div class="box" data-v="${v.id}" style="${v.id===S.edit?'border-color:var(--slate)':''}"><div class="vhead"><div style="flex:1 1 10em"><label for="vd-${v.id}">Visit ${i+1} · date or label</label><input id="vd-${v.id}" data-vd="${v.id}" value="${esc(v.date)}"></div><div class="row">${v.id===S.edit?'<span class="small">Editing</span>':`<button class="mini ghost" data-ed="${v.id}">Edit</button>`}${S.visits.length>1?`<button class="mini ghost" data-delv="${v.id}" aria-label="Remove visit ${i+1}">Remove</button>`:''}</div></div>
+ <p class="small" style="margin-top:8px">${v.goals.length} of 3 goals${v.goals.length>3?' · more than three may be hard to keep in view':''}</p>
+ ${v.goals.map(g=>`<div class="goal"><div class="row" style="flex-wrap:nowrap"><input aria-label="Goal" data-g="${v.id}|${g.id}" value="${esc(g.text)}"><button class="mini ghost" data-delg="${v.id}|${g.id}" aria-label="Remove goal">Remove</button></div><div class="chips">${A.map(a=>`<button class="chip" aria-pressed="${g.asp.includes(a.id)}" data-ga="${v.id}|${g.id}|${a.id}">${a.name}</button>`).join('')}</div></div>`).join('')}
+ <div class="row" style="margin-top:8px"><button class="mini" data-addg="${v.id}">Add a goal</button></div></div>`).join('')+`<button class="ghost" id="addv">Add a visit</button>`;
+}
+
+function renderVisit(){
+ fixCur();const v=V(S.cur);
+ $('#vsel').innerHTML=S.visits.map((x,i)=>`<option value="${x.id}" ${x.id===v.id?'selected':''}>${esc(vName(x,i))}</option>`).join('');
+ for(const el of document.querySelectorAll('#v-visit [data-f]')){const f=el.dataset.f;el.value=(f in v.before?v.before[f]:v[f])||''}
+ $('#b-goals').textContent=v.goals.length?v.goals.map(g=>g.text).join('; '):'none yet. Add some in the Plan step.';
+ $('#n-asp').innerHTML='<option value="">Not sure yet</option>'+A.map(a=>`<option value="${a.id}">${a.area}: ${a.name}</option>`).join('');
+ $('#n-tags').innerHTML=TAGS.map(t=>`<button class="chip" aria-pressed="false" data-t="${t[0]}">${t[1]}</button>`).join('');
+ if(!$('#n-time').value)$('#n-time').value=now();
+ $('#notes').innerHTML=v.notes.length?[...v.notes].sort((a,b)=>a.time.localeCompare(b.time)).map(n=>`<div class="note"><time>${esc(n.time)}</time><div>${esc(n.text)}</div><div class="meta">${n.asp?`<span class="flagmark">${AN[n.asp].name}</span>`:''}${n.tags.map(t=>`<span class="flagmark">${TN[t]}</span>`).join('')}<button class="mini ghost" data-deln="${n.id}" aria-label="Delete note">Delete</button></div></div>`).join(''):'<p class="small">No notes for this visit yet.</p>';
+}
+function now(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+
+function renderReflect(){
+ const a=AN[S.rx]||A[0];const notes=allNotes();
+ $('#rx-asp').innerHTML=A.map(x=>{const k=notes.filter(n=>n.asp===x.id).length;return `<button class="chip" aria-pressed="${x.id===a.id}" data-rx="${x.id}">${x.name} (${k})</button>`}).join('');
+ $('#rx-title').textContent=a.area+': '+a.name;$('#rx-desc').textContent=a.d;
+ const rows=notes.filter(n=>n.asp===a.id);
+ $('#mx tbody').innerHTML=rows.length?rows.map(n=>`<tr><td>${esc(n.vd)}<br>${esc(n.time)}</td><td>${esc(n.text)}</td><td><textarea aria-label="Implications" data-im="${n.id}">${esc(S.impl[n.id]||'')}</textarea></td></tr>`).join(''):`<tr><td></td><td colspan="2" class="small">No notes tagged with this aspect yet.</td></tr>`;
+ $('#rx-sum').value=S.sum[a.id]||'';
+ const un=notes.filter(n=>!n.asp);
+ $('#untagged-box').classList.toggle('hidden',!un.length);
+ $('#untagged').innerHTML=un.map(n=>`<div class="note" style="grid-template-columns:minmax(0,1fr)"><div><span class="small">${esc(n.vd)}, ${esc(n.time)}</span><br>${esc(n.text)}</div><select aria-label="Aspect" data-setasp="${n.id}"><option value="">Choose an aspect</option>${A.map(x=>`<option value="${x.id}">${x.name}</option>`).join('')}</select></div>`).join('');
+}
+
+function renderPractise(){
+ const ex=(list,key,opts,box)=>{let right=0,done=0;$(box).innerHTML=list.map((e,i)=>{const pick=S[key][i];if(pick){done++;if(pick===e.a)right++}return `<div class="ex"><blockquote>${esc(e.t)}</blockquote><div class="row">${opts.map(o=>`<button class="mini ${pick===o[0]?'':'ghost'}" data-ex="${key}|${i}|${o[0]}">${o[1]}</button>`).join('')}</div>${pick?`<div class="fb ${pick===e.a?'ok':''}">${pick===e.a?'Yes. ':'Not quite. '}${esc(e.w)}</div>`:''}</div>`}).join('');return [right,done]};
+ const [r1,d1]=ex(EX1,'ex1',[['low','Low inference'],['high','High inference']],'#ex1');
+ $('#ex1-score').textContent=d1?`${r1} of ${d1} right so far.`:'';
+ const [r2,d2]=ex(EX2,'ex2',[['better','Ask it'],['avoid','Avoid it']],'#ex2');
+ $('#ex2-score').textContent=d2?`${r2} of ${d2} right so far.`:'';
+ $('#ex3-notes').textContent=EX3N;$('#ex3-model').textContent='The guide’s reconstruction: '+EX3M;
+}
+
+const VIEWS=['meet','plan','visit','reflect','practise'];
+function route(){
+ const h=location.hash.slice(1);const view=VIEWS.includes(h)?h:'meet';
+ for(const x of VIEWS)$('#v-'+x).classList.toggle('hidden',x!==view);
+ const prac=view==='practise';$('#steps').classList.toggle('off',prac);
+ $('#m-use').toggleAttribute('aria-current',!prac);if(!prac)$('#m-use').setAttribute('aria-current','page');
+ $('#m-prac').toggleAttribute('aria-current',prac);if(prac)$('#m-prac').setAttribute('aria-current','page');
+ for(const a of document.querySelectorAll('#steps a')){if(a.dataset.s===view)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')}
+ renderSample();
+ ({meet:renderMeet,plan:renderPlan,visit:renderVisit,reflect:renderReflect,practise:renderPractise})[view]();
+}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+
+function checkInf(t){const l=' '+t.toLowerCase()+' ';return INF.filter(w=>l.includes(w)).slice(0,2)}
+$('#n-text').addEventListener('input',e=>{const f=checkInf(e.target.value);const h=$('#n-hint');h.classList.toggle('hidden',!f.length);if(f.length)h.textContent=`"${f.join('", "')}" may be an interpretation. Can you record what you saw and heard instead? You can still add the note as it is.`;$('#n-err').textContent=''});
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='fresh'){if(b.dataset.sure){S=blank();save();location.hash='#meet';route()}else{b.dataset.sure='1';b.textContent='Clear the sample? Tap again';}return}
+ if(d.ed){S.edit=d.ed;save();renderPlan();return}
+ if(d.delv){S.visits=S.visits.filter(v=>v.id!==d.delv);fixCur();save();renderPlan();return}
+ if(b.id==='addv'){const v={id:uid(),date:'Visit '+(S.visits.length+1),goals:[],before:{questions:'',behaviours:'',briefing:''},notes:[],debrief:'',reconstruct:''};S.visits.push(v);S.edit=v.id;save();renderPlan();return}
+ if(d.addg){V(d.addg).goals.push({id:uid(),text:'',asp:[]});S.edit=d.addg;save();renderPlan();const ins=document.querySelectorAll(`[data-v="${d.addg}"] [data-g]`);ins[ins.length-1]?.focus();return}
+ if(d.delg){const [vi,gi]=d.delg.split('|');const v=V(vi);v.goals=v.goals.filter(g=>g.id!==gi);save();renderPlan();return}
+ if(d.ga){const [vi,gi,ai]=d.ga.split('|');const g=V(vi).goals.find(x=>x.id===gi);g.asp=g.asp.includes(ai)?g.asp.filter(x=>x!==ai):[...g.asp,ai];save();renderPlan();return}
+ if(d.q){fixCur();V(S.edit).goals.push({id:uid(),text:d.q,asp:[d.qa]});save();renderPlan();return}
+ if(d.t){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
+ if(b.id==='n-add'){const t=$('#n-text').value.trim();if(!t){$('#n-err').textContent='Write a note first.';$('#n-text').focus();return}
+  const v=V(S.cur);v.notes.push({id:uid(),time:$('#n-time').value||now(),text:t,tags:[...document.querySelectorAll('#n-tags [aria-pressed=true]')].map(x=>x.dataset.t),asp:$('#n-asp').value});
+  S.sample=false;save();$('#n-text').value='';$('#n-hint').classList.add('hidden');$('#n-time').value=now();$('#n-err').textContent='Note added.';renderVisit();renderSample();return}
+ if(d.deln){const v=V(S.cur);v.notes=v.notes.filter(n=>n.id!==d.deln);save();renderVisit();return}
+ if(d.rx){S.rx=d.rx;save();renderReflect();return}
+ if(d.ex){const [k,i,o]=d.ex.split('|');S[k][i]=o;save();renderPractise();return}
+ if(b.id==='ex3-show'){$('#ex3-model').classList.remove('hidden');return}
+ if(b.id==='printall'){$('#printout').textContent=asText();window.print();return}
+ if(b.id==='copyall'){const txt=asText();const box=$('#copybox');const ta=$('#copytext');ta.value=txt;
+  const show=()=>{box.classList.remove('hidden');ta.focus();ta.select()};
+  try{navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy everything as text',2000)},show)}catch(err){show()}return}
+});
+document.addEventListener('change',e=>{
+ const t=e.target,d=t.dataset;
+ if(d.m){S.meet[d.m]=t.checked;save();const all=MEET.flatMap(g=>g[1]);$('#meet-count').textContent=all.filter(x=>S.meet[x[0]]).length+' of '+all.length+' done';return}
+ if(t.id==='vsel'){S.cur=t.value;save();$('#n-time').value='';renderVisit();return}
+ if(d.setasp){for(const v of S.visits){const n=v.notes.find(x=>x.id===d.setasp);if(n)n.asp=t.value}save();renderReflect();return}
+ if(d.vd||d.g){renderPlan()}
+});
+document.addEventListener('input',e=>{
+ const t=e.target,d=t.dataset;
+ if(d.mn){S.meetNotes[d.mn]=t.value;save();return}
+ if(d.vd){V(d.vd).date=t.value;save();return}
+ if(d.g){const [vi,gi]=d.g.split('|');V(vi).goals.find(x=>x.id===gi).text=t.value;save();return}
+ if(d.f){const v=V(S.cur);if(d.f in v.before)v.before[d.f]=t.value;else v[d.f]=t.value;save();return}
+ if(d.im){S.impl[d.im]=t.value;save();return}
+ if(t.id==='rx-sum'){S.sum[S.rx]=t.value;save();return}
+});
+
+function asText(){
+ const L=[];L.push('CLASSROOM OBSERVATION','');
+ L.push('Introductory meeting');for(const g of MEET)for(const x of g[1])L.push((S.meet[x[0]]?'[x] ':'[ ] ')+x[1]);
+ MEET.forEach((g,i)=>{if(S.meetNotes[i])L.push(g[0]+' notes: '+S.meetNotes[i])});L.push('');
+ S.visits.forEach((v,i)=>{L.push(vName(v,i));v.goals.forEach(g=>L.push('Goal: '+g.text+(g.asp.length?' ('+g.asp.map(a=>AN[a].name).join(', ')+')':'')));
+  if(v.before.questions)L.push('Observation questions: '+v.before.questions);if(v.before.behaviours)L.push('Expected behaviours: '+v.before.behaviours);if(v.before.briefing)L.push('Briefing: '+v.before.briefing);
+  [...v.notes].sort((a,b)=>a.time.localeCompare(b.time)).forEach(n=>L.push(n.time+'  '+n.text+(n.tags.length?' ['+n.tags.map(t=>TN[t]).join(', ')+']':'')+(n.asp?' {'+AN[n.asp].name+'}':'')));
+  if(v.debrief)L.push('Debrief: '+v.debrief);if(v.reconstruct)L.push('Reconstruction: '+v.reconstruct);L.push('')});
+ L.push('Reflection');const notes=allNotes();
+ for(const a of A){const rows=notes.filter(n=>n.asp===a.id);if(!rows.length&&!S.sum[a.id])continue;L.push('',a.area+': '+a.name);rows.forEach(n=>L.push(n.vd+' '+n.time+' | '+n.text+' | '+(S.impl[n.id]||'')));if(S.sum[a.id])L.push('Advice: '+S.sum[a.id])}
+ return L.join('\n');
+}
+route();
+}
+</script>
+</body>
+</html>
