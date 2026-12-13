@@ -58,7 +58,7 @@ textarea{min-height:5.5em;resize:vertical}label{display:block;font-size:15px;col
 </header>
 
 <style>
-main.wrap{padding:28px 16px 40px}
+main.wrap{padding:28px 16px 90px}
 .lead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
 .lead>div{flex:1 1 420px}
 .box{background:var(--panel);border:3px solid var(--soft);border-radius:30px;padding:20px 22px;margin-bottom:18px}
@@ -75,8 +75,43 @@ main.wrap{padding:28px 16px 40px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .hidden{display:none!important}
 </style>
+<style>
+.savebar{background:#DCE0E6;color:#1C2930;border-bottom:3px solid #96A5B2}
+:root[data-theme=dark] .savebar{background:#2c404a;color:#EBEBEF}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .savebar{background:#2c404a;color:#EBEBEF}}
+.savebar .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-top:14px;padding-bottom:14px}
+.savebar .st{flex:1 1 260px;display:flex;gap:12px;align-items:center}
+.savebar .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ocean);display:grid;place-items:center}
+.savebar .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.savebar b{font:500 16px Inter,sans-serif;display:block}
+.savebar .st span{font-size:15px}
+.savebar .st.warn .ic{background:#9a5b12}
+.savebar .acts{display:flex;flex-wrap:wrap;gap:10px}
+.savebar .acts button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.savebar .ghost{background:var(--panel)}
+.confirm{flex-basis:100%;background:var(--flagbg);color:var(--ink);border-radius:4px;padding:12px 14px}
+.confirm p{margin:0 0 10px}
+.savebar.off{display:none}
+.float{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#9a5b12;color:#fff;border-radius:30px;padding:8px 8px 8px 18px;font:500 15px Inter,sans-serif;max-width:560px;margin:0 auto}
+.float button{background:#fff;color:#1C2930;border-color:#fff;padding:.7rem 1.1rem}.float button:hover{background:#EBEBEF;border-color:#EBEBEF}
+@media(max-width:600px){.savebar .acts{width:100%}.savebar .acts button{flex:1 1 100%;justify-content:center}}
+</style>
+<section class="savebar" id="savebar" aria-label="Save and reload your work">
+ <div class="wrap">
+  <div class="st" id="sv-st"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><rect x="8" y="13" width="8" height="5"/></svg></span><div><b id="sv-head">Your work is saved in this browser</b><span id="sv-sub"></span></div></div>
+  <div class="acts">
+   <button id="sv-save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Save my work to a file</button>
+   <button class="ghost" id="sv-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/><path d="M12 17v-6"/><path d="M9 14l3-3 3 3"/></svg>Open saved work</button>
+   <input type="file" id="sv-file" accept=".json,application/json" hidden>
+  </div>
+  <div class="confirm hidden" id="sv-confirm" role="alertdialog" aria-labelledby="sv-cq"><p id="sv-cq"></p><div class="row"><button id="sv-yes">Replace with the file</button><button class="ghost" id="sv-no">Keep my current work</button></div></div>
+  <div class="float hidden" id="sv-float" role="region" aria-label="Unsaved work"><span>Not saved to a file yet</span><button id="sv-save2">Save to file</button></div>
+  <p class="small" id="sv-msg" role="status" aria-live="polite" style="flex-basis:100%;margin:0"></p>
+ </div>
+</section>
+
 <main class="wrap">
- <div id="sample" class="sample"><span>Sample notes, adapted from the guide's own examples, are loaded so you can see how it works. Your work is saved in this browser only.</span><button class="mini ghost" id="fresh">Start a fresh observation</button></div>
+ <div id="sample" class="sample"><span>Sample notes, adapted from the guide's own examples, are loaded so you can see how it works.</span><button class="mini ghost" id="fresh">Start a fresh observation</button></div>
 
  <section id="v-meet" aria-labelledby="h-meet">
   <div class="lead"><div><h2 id="h-meet">Your introductory meeting</h2><p>This is your first contact with the host school: a chance to learn about the school, agree on expectations, settle ethical and administrative questions, and get to know the premises.</p></div><span class="count" id="meet-count"></span></div>
@@ -269,13 +304,58 @@ function blank(){return {sample:false,meet:{},meetNotes:{},visits:[{id:uid(),dat
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!Array.isArray(S.visits))S=sample();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let storeOk=true;
+const save=(edit=true)=>{if(edit)S.edited=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));storeOk=true}catch(e){storeOk=false}renderSaveBar()};
 const V=id=>S.visits.find(v=>v.id===id)||S.visits[0];
 const fixCur=()=>{if(!S.visits.some(v=>v.id===S.cur))S.cur=S.visits[0].id;if(!S.visits.some(v=>v.id===S.edit))S.edit=S.visits[0].id};
 const vName=(v,i)=>v.date||('Visit '+(i+1));
 const allNotes=()=>S.visits.flatMap((v,i)=>v.notes.map(n=>({...n,vd:vName(v,i)})));
 
 function renderSample(){$('#sample').classList.toggle('hidden',!S.sample)}
+const hhmm=t=>{const d=new Date(t),td=new Date();const tm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');return d.toDateString()===td.toDateString()?tm:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+tm};
+function hasWork(){return !S.sample&&(S.visits.some(v=>v.notes.length||v.goals.length||v.debrief||v.reconstruct||v.before.questions)||Object.values(S.meet).some(Boolean))}
+function renderSaveBar(){
+ const el=$('#sv-st');if(!el)return;
+ const unsaved=hasWork()&&(!S.fileSaved||(S.edited||0)>S.fileSaved);
+ el.classList.toggle('warn',unsaved||!storeOk);
+ window.__unsaved=unsaved||!storeOk;updFloat();
+ $('#sv-head').textContent=!storeOk?'This browser is not keeping your work':unsaved?'You have work that is not saved to a file':S.fileSaved?'Your work is saved':'Your work is saved in this browser';
+ $('#sv-sub').textContent=!storeOk?'Save it to a file before you close this page.':(S.edited?'Last change '+hhmm(S.edited)+'. ':'')+(S.fileSaved?'Last saved to a file '+hhmm(S.fileSaved)+'.':'Save it to a file to keep a copy or carry on on another device.');
+}
+function normalise(o){const b=blank();const d={...b,...o};d.meet=o.meet||{};d.meetNotes=o.meetNotes||{};d.impl=o.impl||{};d.sum=o.sum||{};d.ex1=o.ex1||{};d.ex2=o.ex2||{};
+ d.visits=(Array.isArray(o.visits)&&o.visits.length?o.visits:b.visits).map((v,i)=>({id:v.id||uid(),date:v.date||('Visit '+(i+1)),goals:(v.goals||[]).map(g=>({id:g.id||uid(),text:g.text||'',asp:(g.asp||[]).filter(a=>AN[a])})),before:{questions:'',behaviours:'',briefing:'',...(v.before||{})},notes:(v.notes||[]).map(n=>({id:n.id||uid(),time:n.time||'',text:n.text||'',tags:(n.tags||[]).filter(t=>TN[t]),asp:AN[n.asp]?n.asp:''})),debrief:v.debrief||'',reconstruct:v.reconstruct||''}));
+ return d}
+async function saveFile(b){
+ const msg=$('#sv-msg');b.disabled=true;
+ const at=Date.now();const data={...S,fileSaved:at};
+ const payload=JSON.stringify({app:'classroom-observation-companion',version:1,savedAt:new Date(at).toISOString(),data},null,1);
+ const safe=(S.name||'').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'');
+ const d=new Date(at);const stamp=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const filename=`classroom-observation-${safe?safe+'-':''}${stamp}.json`;
+ try{
+  let downloads=null;
+  if(window.claude&&typeof claude.use==='function'){try{downloads=await claude.use('downloads')}catch(e){}}
+  if(downloads){await downloads.save({filename,data:payload})}
+  else{const blob=new Blob([payload],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+  S.fileSaved=at;save(false);msg.textContent=`Saved as ${filename}. Keep this file: open it here later, on this or any other device, to carry on.`;
+ }catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'The file could not be saved here. Use Copy everything as text in the Reflect step instead.'}
+ b.disabled=false;
+}
+let barVisible=true;
+function updFloat(){const f=$('#sv-float');if(f)f.classList.toggle('hidden',barVisible||!window.__unsaved||$('#savebar').classList.contains('off'))}
+try{new IntersectionObserver(es=>{barVisible=es[0].isIntersecting;updFloat()}).observe(document.getElementById('savebar'))}catch(e){}
+let pending=null;
+function applyLoaded(o,name){S=normalise(o.data);S.sample=false;S.fileSaved=Date.now();S.edited=S.edited||S.fileSaved;save(false);$('#sv-confirm').classList.add('hidden');
+ const n=S.visits.reduce((k,v)=>k+v.notes.length,0);$('#sv-msg').textContent=`Opened ${name}: ${S.visits.length} ${S.visits.length===1?'visit':'visits'} and ${n} ${n===1?'note':'notes'} restored.`;route()}
+function openFile(f){
+ const msg=$('#sv-msg');const r=new FileReader();
+ r.onload=()=>{let o;try{o=JSON.parse(r.result)}catch(e){msg.textContent='That file could not be read. Choose a file saved from this companion (it ends in .json).';return}
+  if(!o||o.app!=='classroom-observation-companion'||!o.data){msg.textContent='That file was not saved from the Classroom Observation Companion.';return}
+  if(!hasWork()){applyLoaded(o,f.name);return}
+  pending={o,name:f.name};msg.textContent='';$('#sv-cq').textContent=`Opening ${f.name} will replace everything currently in the companion. If you want to keep your current work, save it to a file first.`;$('#sv-confirm').classList.remove('hidden');$('#sv-yes').focus()};
+ r.onerror=()=>{msg.textContent='That file could not be read.'};
+ r.readAsText(f);
+}
 
 function renderMeet(){
  const all=MEET.flatMap(g=>g[1]);const done=all.filter(x=>S.meet[x[0]]).length;
@@ -334,11 +414,11 @@ const VIEWS=['meet','plan','visit','reflect','practise'];
 function route(){
  const h=location.hash.slice(1);const view=VIEWS.includes(h)?h:'meet';
  for(const x of VIEWS)$('#v-'+x).classList.toggle('hidden',x!==view);
- const prac=view==='practise';$('#steps').classList.toggle('off',prac);
+ const prac=view==='practise';$('#steps').classList.toggle('off',prac);$('#savebar').classList.toggle('off',prac);
  $('#m-use').toggleAttribute('aria-current',!prac);if(!prac)$('#m-use').setAttribute('aria-current','page');
  $('#m-prac').toggleAttribute('aria-current',prac);if(prac)$('#m-prac').setAttribute('aria-current','page');
  for(const a of document.querySelectorAll('#steps a')){if(a.dataset.s===view)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')}
- renderSample();
+ renderSample();renderSaveBar();
  ({meet:renderMeet,plan:renderPlan,visit:renderVisit,reflect:renderReflect,practise:renderPractise})[view]();
 }
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
@@ -348,6 +428,10 @@ $('#n-text').addEventListener('input',e=>{const f=checkInf(e.target.value);const
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='sv-save'||b.id==='sv-save2'){saveFile(b);return}
+ if(b.id==='sv-open'){$('#sv-file').click();return}
+ if(b.id==='sv-yes'){if(pending)applyLoaded(pending.o,pending.name);pending=null;return}
+ if(b.id==='sv-no'){pending=null;$('#sv-confirm').classList.add('hidden');$('#sv-msg').textContent='Nothing opened. Your current work is unchanged.';return}
  if(b.id==='fresh'){if(b.dataset.sure){S=blank();save();location.hash='#meet';route()}else{b.dataset.sure='1';b.textContent='Clear the sample? Tap again';}return}
  if(d.ed){S.edit=d.ed;save();renderPlan();return}
  if(d.delv){S.visits=S.visits.filter(v=>v.id!==d.delv);fixCur();save();renderPlan();return}
@@ -371,6 +455,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const t=e.target,d=t.dataset;
+ if(t.id==='sv-file'){const f=t.files&&t.files[0];t.value='';if(f)openFile(f);return}
  if(d.m){S.meet[d.m]=t.checked;save();const all=MEET.flatMap(g=>g[1]);$('#meet-count').textContent=all.filter(x=>S.meet[x[0]]).length+' of '+all.length+' done';return}
  if(t.id==='vsel'){S.cur=t.value;save();$('#n-time').value='';renderVisit();return}
  if(d.setasp){for(const v of S.visits){const n=v.notes.find(x=>x.id===d.setasp);if(n)n.asp=t.value}save();renderReflect();return}
