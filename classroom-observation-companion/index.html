@@ -23,8 +23,6 @@ button.mini{padding:.55rem .8rem;min-height:36px;font-size:.68rem}
 input,textarea,select{font:16px/1.45 Jost,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.6rem .7rem;width:100%}
 textarea{min-height:5.5em;resize:vertical}label{display:block;font-size:15px;color:var(--mute);margin:.6rem 0 .25rem}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}.small{font-size:14px;color:var(--mute)}.scroll{overflow-x:auto}
-#printout{display:none}
-@media print{body>*:not(#printout){display:none!important}#printout{display:block;white-space:pre-wrap;font:12pt/1.5 Jost,sans-serif;color:#000}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--soft)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;white-space:normal!important}.stack td::before{content:attr(data-l);display:block;font:500 13px Inter,sans-serif;color:var(--mute)}.stack td:empty{display:none}}
 </style>
@@ -157,7 +155,7 @@ main.wrap{padding:28px 16px 40px}
  </section>
 
  <section id="v-reflect" class="hidden" aria-labelledby="h-reflect">
-  <div class="lead"><div><h2 id="h-reflect">Reflect on your observation</h2><p>Gather everything you observed about one aspect of the framework, note what it means for your own teaching, and sum it up. Work through all seven aspects, or group them into the framework's three areas.</p></div><div class="row"><button class="ghost" id="printall">Print or save as PDF</button><button class="ghost" id="copyall">Copy everything as text</button></div></div>
+  <div class="lead"><div><h2 id="h-reflect">Reflect on your observation</h2><p>Gather everything you observed about one aspect of the framework, note what it means for your own teaching, and sum it up. Work through all seven aspects, or group them into the framework's three areas.</p></div></div>
   <style>
   .mx{width:100%;border-collapse:collapse;font-size:16px}
   .mx th,.mx td{padding:10px 8px;border-top:1px solid var(--soft);text-align:left;vertical-align:top}
@@ -166,13 +164,20 @@ main.wrap{padding:28px 16px 40px}
   .mx textarea{min-height:4em}
   #copybox{margin-top:12px}
   </style>
-  <div id="copybox" class="hidden box"><label for="copytext">Your observation as text. Select it and copy.</label><textarea id="copytext" style="min-height:14em" readonly></textarea></div>
+  
   <div class="chips" id="rx-asp" role="group" aria-label="Framework aspect"></div>
   <div class="box"><h3 id="rx-title"></h3><p class="small" id="rx-desc"></p>
    <div class="scroll"><table class="mx stack" id="mx"><thead><tr><th>Date</th><th>Observation</th><th>Implications for my teaching</th></tr></thead><tbody></tbody></table></div>
    <label for="rx-sum">What advice would you give a teacher who was about to teach in this class?</label><textarea id="rx-sum"></textarea>
   </div>
   <div class="box" id="untagged-box"><h3>Notes without an aspect</h3><p class="small">Give each note an aspect so that it appears in the right table.</p><div id="untagged"></div></div>
+  <div class="box" id="export"><h3>Save your work</h3>
+   <p class="small">Download everything you have written, from the introductory meeting to your reflections, as one PDF to keep or hand in. Or copy it all as plain text.</p>
+   <div class="row" style="align-items:flex-end"><div style="flex:1 1 14em"><label for="pname">Your name (optional, printed on the PDF)</label><input id="pname" autocomplete="name"></div><div style="flex:1 1 14em"><label for="pctx">Placement (optional)</label><input id="pctx" placeholder="School or class, without learners' names"></div></div>
+   <div class="row" style="margin-top:12px"><button id="pdfall">Download PDF</button><button class="ghost" id="copyall">Copy everything as text</button></div>
+   <p class="small" id="pdf-st" role="status" style="margin-top:8px"></p>
+  </div>
+  <div id="copybox" class="hidden box"><label for="copytext">Your observation as text. Select it and copy.</label><textarea id="copytext" style="min-height:14em" readonly></textarea></div>
  </section>
 
  <section id="v-practise" class="hidden" aria-labelledby="h-prac">
@@ -204,7 +209,6 @@ footer a{color:#EBEBEF}footer p{max-width:75ch}
  <p>More open resources: <a href="https://resources.achilleaskostoulas.com/">resources.achilleaskostoulas.com</a> · About the printable pack: <a href="https://achilleaskostoulas.com/classroom-observation-templates/">Classroom observation resources</a></p>
  <p class="small" style="color:#96A5B2">© 2026 Achilleas Kostoulas | Applied Linguistics &amp; Language Teacher Education</p>
 </div></footer>
-<pre id="printout"></pre>
 
 <script>
 {
@@ -311,6 +315,7 @@ function renderReflect(){
  const rows=notes.filter(n=>n.asp===a.id);
  $('#mx tbody').innerHTML=rows.length?rows.map(n=>`<tr><td>${esc(n.vd)}<br>${esc(n.time)}</td><td>${esc(n.text)}</td><td><textarea aria-label="Implications" data-im="${n.id}">${esc(S.impl[n.id]||'')}</textarea></td></tr>`).join(''):`<tr><td></td><td colspan="2" class="small">No notes tagged with this aspect yet.</td></tr>`;
  $('#rx-sum').value=S.sum[a.id]||'';
+ $('#pname').value=S.name||'';$('#pctx').value=S.ctx||'';
  const un=notes.filter(n=>!n.asp);
  $('#untagged-box').classList.toggle('hidden',!un.length);
  $('#untagged').innerHTML=un.map(n=>`<div class="note" style="grid-template-columns:minmax(0,1fr)"><div><span class="small">${esc(n.vd)}, ${esc(n.time)}</span><br>${esc(n.text)}</div><select aria-label="Aspect" data-setasp="${n.id}"><option value="">Choose an aspect</option>${A.map(x=>`<option value="${x.id}">${x.name}</option>`).join('')}</select></div>`).join('');
@@ -359,7 +364,7 @@ document.addEventListener('click',e=>{
  if(d.rx){S.rx=d.rx;save();renderReflect();return}
  if(d.ex){const [k,i,o]=d.ex.split('|');S[k][i]=o;save();renderPractise();return}
  if(b.id==='ex3-show'){$('#ex3-model').classList.remove('hidden');return}
- if(b.id==='printall'){$('#printout').textContent=asText();window.print();return}
+ if(b.id==='pdfall'){makePdf(b);return}
  if(b.id==='copyall'){const txt=asText();const box=$('#copybox');const ta=$('#copytext');ta.value=txt;
   const show=()=>{box.classList.remove('hidden');ta.focus();ta.select()};
   try{navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy everything as text',2000)},show)}catch(err){show()}return}
@@ -379,6 +384,8 @@ document.addEventListener('input',e=>{
  if(d.f){const v=V(S.cur);if(d.f in v.before)v.before[d.f]=t.value;else v[d.f]=t.value;save();return}
  if(d.im){S.impl[d.im]=t.value;save();return}
  if(t.id==='rx-sum'){S.sum[S.rx]=t.value;save();return}
+ if(t.id==='pname'){S.name=t.value;save();return}
+ if(t.id==='pctx'){S.ctx=t.value;save();return}
 });
 
 function asText(){
@@ -392,6 +399,65 @@ function asText(){
  L.push('Reflection');const notes=allNotes();
  for(const a of A){const rows=notes.filter(n=>n.asp===a.id);if(!rows.length&&!S.sum[a.id])continue;L.push('',a.area+': '+a.name);rows.forEach(n=>L.push(n.vd+' '+n.time+' | '+n.text+' | '+(S.impl[n.id]||'')));if(S.sum[a.id])L.push('Advice: '+S.sum[a.id])}
  return L.join('\n');
+}
+const PDFJS=['https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/pdfmake.min.js','https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/vfs_fonts.js'];
+let pdfLoading=null;
+function loadPdf(){
+ if(window.pdfMake&&window.pdfMake.vfs)return Promise.resolve();
+ if(pdfLoading)return pdfLoading;
+ const one=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ pdfLoading=one(PDFJS[0]).then(()=>one(PDFJS[1])).catch(e=>{pdfLoading=null;throw e});
+ return pdfLoading;
+}
+const INK='#1C2930',OCEAN='#37505d',MUTE='#4a5d68',SOFT='#DCE0E6';
+const tbl=(widths,head,rows)=>({table:{headerRows:1,widths,body:[head.map(h=>({text:h,bold:true,color:'#fff',fillColor:OCEAN,fontSize:9})),...rows]},layout:{hLineColor:()=>SOFT,vLineColor:()=>SOFT,paddingTop:()=>4,paddingBottom:()=>4},margin:[0,4,0,10]});
+const para=(label,text)=>text&&text.trim()?[{text:label,style:'lab'},{text:text.trim(),margin:[0,0,0,8]}]:[];
+function pdfDoc(){
+ const today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ const C=[{text:'Classroom observation',style:'h1'},{text:'Plan, field notes and reflection',style:'sub'},
+  {text:[S.name?`Name: ${S.name}\n`:'',S.ctx?`Placement: ${S.ctx}\n`:'',`Date: ${today}`],margin:[0,6,0,4]},
+  {text:['Based on Kostoulas, A. (2023). ',{text:'Classroom observation resources',italics:true,link:'https://doi.org/10.5281/zenodo.24202596',color:OCEAN},'. https://doi.org/10.5281/zenodo.24202596'],fontSize:8.5,color:MUTE,margin:[0,0,0,10]}];
+ C.push({text:'1. Introductory meeting',style:'h2'});
+ MEET.forEach((g,gi)=>{C.push({text:g[0],style:'h3'});C.push({ul:g[1].map(x=>({text:[{text:S.meet[x[0]]?'Done  ':'To do  ',bold:true,color:S.meet[x[0]]?OCEAN:'#9a5b12'},x[1]]})),margin:[0,0,0,4]});C.push(...para('Notes',S.meetNotes[gi]))});
+ C.push({text:'2. Observation plan',style:'h2'});
+ const cov=cover();
+ C.push(tbl(['*',...S.visits.map(()=>40),50],['Aspect',...S.visits.map((v,i)=>vName(v,i)),'Status'],cov.map(r=>[{text:r.a.area+': '+r.a.name,fontSize:9},...r.per.map(p=>({text:p?'•':'',alignment:'center',fontSize:16,lineHeight:0.8,color:OCEAN})),{text:r.n===0?'Gap':r.n===1?'Once':'Repeated',fontSize:9}])));
+ S.visits.forEach((v,i)=>{C.push({text:vName(v,i)+': goals',style:'h3'});C.push(v.goals.length?{ol:v.goals.map(g=>({text:[g.text||'(untitled goal)',g.asp.length?{text:'  ('+g.asp.map(a=>AN[a].name).join(', ')+')',color:MUTE,fontSize:9}:'']})),margin:[0,0,0,6]}:{text:'No goals yet.',color:MUTE,margin:[0,0,0,6]})});
+ C.push({text:'3. Observation visits',style:'h2'});
+ S.visits.forEach((v,i)=>{
+  C.push({text:vName(v,i),style:'h3'});
+  C.push(...para('Observation questions',v.before.questions),...para('Expected behaviours',v.before.behaviours),...para('Pre-observation briefing',v.before.briefing));
+  const ns=[...v.notes].sort((a,b)=>a.time.localeCompare(b.time));
+  if(ns.length){C.push({text:'Field notes',style:'lab'});C.push(tbl([40,'*',110],['Time','Note','Aspect and tags'],ns.map(n=>[{text:n.time,fontSize:9},{text:n.text},{text:[n.asp?AN[n.asp].name:'',n.tags.length?(n.asp?'\n':'')+n.tags.map(t=>TN[t]).join(', '):''].join(''),fontSize:8.5,color:MUTE}])))}
+  C.push(...para('Debrief with the teacher',v.debrief),...para('Lesson reconstruction',v.reconstruct));
+ });
+ C.push({text:'4. Reflection',style:'h2',pageBreak:'before'});
+ const notes=allNotes();let any=false;
+ A.forEach(a=>{const rows=notes.filter(n=>n.asp===a.id);if(!rows.length&&!S.sum[a.id])return;any=true;
+  C.push({text:a.area+': '+a.name,style:'h3'});
+  if(rows.length)C.push(tbl([62,'*','*'],['Date','Observation','Implications for my teaching'],rows.map(n=>[{text:n.vd+'\n'+n.time,fontSize:9},{text:n.text},{text:S.impl[n.id]||''}])));
+  C.push(...para('Advice for a teacher about to teach this class',S.sum[a.id]));});
+ if(!any)C.push({text:'No reflections yet.',color:MUTE});
+ const un=notes.filter(n=>!n.asp);if(un.length){C.push({text:'Notes without an aspect',style:'h3'});C.push({ul:un.map(n=>n.vd+', '+n.time+': '+n.text)})}
+ return {content:C,pageMargins:[50,50,50,60],info:{title:'Classroom observation'},
+  defaultStyle:{font:'Roboto',fontSize:10,lineHeight:1.25,color:INK},
+  styles:{h1:{fontSize:20,bold:true,color:OCEAN},sub:{fontSize:12,color:MUTE},h2:{fontSize:14,bold:true,color:OCEAN,margin:[0,14,0,6]},h3:{fontSize:11.5,bold:true,margin:[0,8,0,4]},lab:{bold:true,fontSize:9,color:MUTE,margin:[0,2,0,2]}},
+  footer:(page,pages)=>({columns:[{width:'*',text:'Classroom Observation Companion · resources.achilleaskostoulas.com',fontSize:8,color:MUTE},{width:40,text:`${page} / ${pages}`,alignment:'right',fontSize:8,color:MUTE}],margin:[50,20,50,0]})};
+}
+async function makePdf(b){
+ const st=$('#pdf-st');st.textContent='Preparing your PDF…';b.disabled=true;
+ try{await loadPdf()}catch(e){st.textContent='The PDF tool did not load. Check your connection and try again, or use Copy everything as text.';b.disabled=false;return}
+ const safe=(S.name||'notes').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'notes';
+ const filename=`classroom-observation-${safe}.pdf`;
+ try{
+  let downloads=null;
+  if(window.claude&&typeof claude.use==='function'){try{downloads=await claude.use('downloads')}catch(e){}}
+  pdfMake.createPdf(pdfDoc()).getBlob(async blob=>{
+   if(downloads){try{await downloads.save({filename,data:blob});st.textContent='PDF saved.'}catch(e){st.textContent='This view cannot save files. Use Copy everything as text instead.'}}
+   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);st.textContent='PDF downloaded: '+filename}
+   b.disabled=false;
+  });
+ }catch(e){st.textContent='Something went wrong while making the PDF. Use Copy everything as text instead.';b.disabled=false}
 }
 route();
 }

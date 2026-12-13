@@ -100,7 +100,7 @@ A companion for observing lessons during a teaching placement, based on the post
 
 A practice mode has three exercises built from the guide's examples: sorting low- and high-inference notes, choosing debrief questions, and reconstructing a lesson from field notes.
 
-Work is kept in the browser's local storage, on the participant's own device. It can be printed or saved as a PDF through the browser's print dialogue, or copied as text. The page opens with sample notes adapted from the guide's examples, which a button clears.
+Work is kept in the browser's local storage, on the participant's own device. The Reflect step has a *Save your work* panel that exports everything (meeting checklist, plan and coverage grid, each visit's notes, debrief and reconstruction, and the reflection tables) as a PDF headed with the participant's name and placement, or copies it as text. The PDF is generated in the browser with [pdfmake](https://pdfmake.github.io/docs/), which is loaded from jsDelivr only when the participant presses *Download PDF*; its Roboto font covers Greek as well as Latin script. The page opens with sample notes adapted from the guide's examples, which a button clears.
 
 ## Privacy
 
