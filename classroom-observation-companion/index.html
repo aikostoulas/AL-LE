@@ -92,6 +92,8 @@ main.wrap{padding:28px 16px 90px}
 .confirm{flex-basis:100%;background:var(--flagbg);color:var(--ink);border-radius:4px;padding:12px 14px}
 .confirm p{margin:0 0 10px}
 .savebar.off{display:none}
+button.del{background:transparent;color:var(--flag);border-color:var(--flag)}button.del:hover{background:var(--flagbg);color:var(--flag);border-color:var(--flag)}
+button.delx{background:#8f2d2d;border-color:#8f2d2d;color:#fff}button.delx:hover{background:#6e2121;border-color:#6e2121}
 .float{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#9a5b12;color:#fff;border-radius:30px;padding:8px 8px 8px 18px;font:500 15px Inter,sans-serif;max-width:560px;margin:0 auto}
 .float button{background:#fff;color:#1C2930;border-color:#fff;padding:.7rem 1.1rem}.float button:hover{background:#EBEBEF;border-color:#EBEBEF}
 @media(max-width:600px){.savebar .acts{width:100%}.savebar .acts button{flex:1 1 100%;justify-content:center}}
@@ -102,9 +104,11 @@ main.wrap{padding:28px 16px 90px}
   <div class="acts">
    <button id="sv-save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Save my work to a file</button>
    <button class="ghost" id="sv-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/><path d="M12 17v-6"/><path d="M9 14l3-3 3 3"/></svg>Open saved work</button>
+   <button class="del" id="sv-clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>Clear everything</button>
    <input type="file" id="sv-file" accept=".json,application/json" hidden>
   </div>
   <div class="confirm hidden" id="sv-confirm" role="alertdialog" aria-labelledby="sv-cq"><p id="sv-cq"></p><div class="row"><button id="sv-yes">Replace with the file</button><button class="ghost" id="sv-no">Keep my current work</button></div></div>
+  <div class="confirm hidden" id="sv-clr" role="alertdialog" aria-labelledby="sv-clrq"><p id="sv-clrq"></p><div class="row"><button class="hidden" id="sv-clr-save">Save to a file first</button><button class="delx" id="sv-clr-yes">Clear everything</button><button class="ghost" id="sv-clr-no">Cancel</button></div></div>
   <div class="float hidden" id="sv-float" role="region" aria-label="Unsaved work"><span>Not saved to a file yet</span><button id="sv-save2">Save to file</button></div>
   <p class="small" id="sv-msg" role="status" aria-live="polite" style="flex-basis:100%;margin:0"></p>
  </div>
@@ -216,7 +220,7 @@ main.wrap{padding:28px 16px 90px}
  </section>
 
  <section id="v-practise" class="hidden" aria-labelledby="h-prac">
-  <div class="lead"><div><h2 id="h-prac">Practise before your placement</h2><p>Three short exercises, built from the examples in the how-to guide.</p></div></div>
+  <div class="lead"><div><h2 id="h-prac">Practise before your placement</h2><p>Three short exercises, built from the examples in the how-to guide.</p></div><div><button class="del" id="ex-clear">Clear my answers</button><p class="small" id="ex-msg" role="status" style="margin:6px 0 0"></p></div></div>
   <style>
   .ex{border-top:1px solid var(--soft);padding:12px 0}
   .ex blockquote{margin:0 0 8px;font-size:17px}
@@ -344,6 +348,19 @@ async function saveFile(b){
 let barVisible=true;
 function updFloat(){const f=$('#sv-float');if(f)f.classList.toggle('hidden',barVisible||!window.__unsaved||$('#savebar').classList.contains('off'))}
 try{new IntersectionObserver(es=>{barVisible=es[0].isIntersecting;updFloat()}).observe(document.getElementById('savebar'))}catch(e){}
+function askClear(){
+ $('#sv-confirm').classList.add('hidden');pending=null;
+ const unsaved=window.__unsaved&&hasWork();
+ $('#sv-clrq').textContent=(S.sample?'This removes the sample notes and starts a fresh observation.':'This deletes everything in the companion: the meeting checklist, your plan, every visit and note, your reflections, and the name and placement for the PDF. It cannot be undone.')+(unsaved?' You have not saved this work to a file, so it will be lost.':'');
+ $('#sv-clr-save').classList.toggle('hidden',!unsaved);
+ $('#sv-clr').classList.remove('hidden');$('#sv-msg').textContent='';(unsaved?$('#sv-clr-save'):$('#sv-clr-no')).focus();
+}
+function clearAll(){
+ S=blank();save(false);delete S.edited;
+ $('#sv-clr').classList.add('hidden');
+ if(location.hash==='#meet'||!location.hash)route();else location.hash='#meet';
+ $('#sv-msg').textContent='Everything has been cleared. You are starting a fresh observation.';
+}
 let pending=null;
 function applyLoaded(o,name){S=normalise(o.data);S.sample=false;S.fileSaved=Date.now();S.edited=S.edited||S.fileSaved;save(false);$('#sv-confirm').classList.add('hidden');
  const n=S.visits.reduce((k,v)=>k+v.notes.length,0);$('#sv-msg').textContent=`Opened ${name}: ${S.visits.length} ${S.visits.length===1?'visit':'visits'} and ${n} ${n===1?'note':'notes'} restored.`;route()}
@@ -352,7 +369,7 @@ function openFile(f){
  r.onload=()=>{let o;try{o=JSON.parse(r.result)}catch(e){msg.textContent='That file could not be read. Choose a file saved from this companion (it ends in .json).';return}
   if(!o||o.app!=='classroom-observation-companion'||!o.data){msg.textContent='That file was not saved from the Classroom Observation Companion.';return}
   if(!hasWork()){applyLoaded(o,f.name);return}
-  pending={o,name:f.name};msg.textContent='';$('#sv-cq').textContent=`Opening ${f.name} will replace everything currently in the companion. If you want to keep your current work, save it to a file first.`;$('#sv-confirm').classList.remove('hidden');$('#sv-yes').focus()};
+  $('#sv-clr').classList.add('hidden');pending={o,name:f.name};msg.textContent='';$('#sv-cq').textContent=`Opening ${f.name} will replace everything currently in the companion. If you want to keep your current work, save it to a file first.`;$('#sv-confirm').classList.remove('hidden');$('#sv-yes').focus()};
  r.onerror=()=>{msg.textContent='That file could not be read.'};
  r.readAsText(f);
 }
@@ -431,6 +448,11 @@ document.addEventListener('click',e=>{
  if(b.id==='sv-save'||b.id==='sv-save2'){saveFile(b);return}
  if(b.id==='sv-open'){$('#sv-file').click();return}
  if(b.id==='sv-yes'){if(pending)applyLoaded(pending.o,pending.name);pending=null;return}
+ if(b.id==='sv-clear'){askClear();return}
+ if(b.id==='sv-clr-no'){$('#sv-clr').classList.add('hidden');$('#sv-msg').textContent='Nothing was cleared.';$('#sv-clear').focus();return}
+ if(b.id==='sv-clr-save'){saveFile(b).then(()=>{if(!window.__unsaved)askClear()});return}
+ if(b.id==='sv-clr-yes'){clearAll();return}
+ if(b.id==='ex-clear'){S.ex1={};S.ex2={};save(false);$('#ex3-a').value='';$('#ex3-model').classList.add('hidden');renderPractise();$('#ex-msg').textContent='Your answers have been cleared.';return}
  if(b.id==='sv-no'){pending=null;$('#sv-confirm').classList.add('hidden');$('#sv-msg').textContent='Nothing opened. Your current work is unchanged.';return}
  if(b.id==='fresh'){if(b.dataset.sure){S=blank();save();location.hash='#meet';route()}else{b.dataset.sure='1';b.textContent='Clear the sample? Tap again';}return}
  if(d.ed){S.edit=d.ed;save();renderPlan();return}
