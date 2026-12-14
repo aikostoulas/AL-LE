@@ -1,0 +1,2 @@
+Ψηφιακή συνοδεία διάλεξης / Digital lecture companion
+Extract the ZIP and open index.html. The updated 24-page Word document is the authoritative text. The original source documents are downloadable; specified decorative images and labels are omitted from the web presentation, including the slide gallery. The opening discussion precedes the other teaching units. Footnotes appear on hover or focus; select the number to go to its full note. All ten paired passages have three reading modes. No public deployment has been made.
